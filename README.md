@@ -129,6 +129,6 @@ The highest-value follow-up would be 3–5 repetitions on T1, T4 and T5, then a 
 
 ## Licensing & attribution
 
-The repository is published for inspection. No general reuse licence has been selected for the original material yet. Third-party excerpts retain their respective MIT and GPL-3.0 licences, with notices included separately. See [LICENSE_NOTES.md](LICENSE_NOTES.md) and [third-party licences](third_party_licenses/). The modelling engines themselves are not bundled.
+Original benchmark code is [MIT-licensed](LICENSES/MIT.txt). Original research reports and benchmark graphics are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [LICENSE.md](LICENSE.md) for the precise scope and attribution. Third-party excerpts retain their respective MIT and GPL-3.0 licences, with notices included separately. See [LICENSE_NOTES.md](LICENSE_NOTES.md) and [third-party licences](third_party_licenses/). The modelling engines themselves are not bundled.
 
 Independent AI-assisted experiment by **overthinkv2exe** · December 2026.
