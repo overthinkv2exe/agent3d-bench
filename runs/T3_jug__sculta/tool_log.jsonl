@@ -1,0 +1,14 @@
+{"t": 2.51, "cmd": "docs", "topic": "curves", "rc": 0, "chars": 1203, "wall_ms": 8.6}
+{"t": 2.74, "cmd": "docs", "topic": "deform", "rc": 0, "chars": 1608, "wall_ms": 9.9}
+{"t": 3.12, "cmd": "docs", "topic": "patterns", "rc": 0, "chars": 1664, "wall_ms": 9.4}
+{"t": 3.34, "cmd": "docs", "topic": "limits", "rc": 0, "chars": 975, "wall_ms": 9.1}
+{"t": 3.55, "cmd": "docs", "topic": "remesh", "rc": 0, "chars": 798, "wall_ms": 11.0}
+{"t": 64.38, "cmd": "build", "n": 1, "ok": true, "rc": 0, "engine_wall_ms": 96.8, "report": "OK [78.81ms] parts=1\n- jug: V=9776 F=19552 WT=ok NM=0 B=0 g=1 vol=1.590 bbox=[-1.00,-1.00,0.00]..[1.37,1.00,3.00] size=[2.37,2.00,3.00]\n  tags: bottom(188) loft(14500) sweep(4672) top(192)\ndiff: +jug (vol=1.590)\n"}
+{"t": 67.16, "cmd": "preview", "n": 1, "ok": true, "wall_ms": 2592.5, "err": null}
+{"t": 78.58, "cmd": "docs", "topic": "scene", "rc": 0, "chars": 2561, "wall_ms": 11.3}
+{"t": 84.05, "cmd": "build", "n": 2, "ok": true, "rc": 0, "engine_wall_ms": 169.1, "report": "OK [135.73ms] parts=1\n- jug: V=11632 F=22851 WT=ok NM=0 B=0 g=1 vol=1.607 bbox=[-1.00,-1.00,0.00]..[1.32,1.00,3.00] size=[2.32,2.00,3.00]\n  tags: bottom(95) loft(14196) sweep(8368) top(192)\ndiff: +jug (vol=1.607)\n"}
+{"t": 87.76, "cmd": "preview", "n": 2, "ok": true, "wall_ms": 3416.9, "err": null}
+{"t": 96.66, "cmd": "build", "n": 3, "ok": true, "rc": 0, "engine_wall_ms": 976.0, "report": "OK [898.32ms] parts=1\n- jug: V=26661 F=53322 WT=ok NM=0 B=0 g=1 vol=1.596 bbox=[-1.00,-1.00,-0.00]..[1.32,1.00,3.00] size=[2.32,2.00,3.00]\n  tags: bottom(94) loft(7502) smooth(45726)\ndiff: +jug (vol=1.596)\n"}
+{"t": 100.12, "cmd": "preview", "n": 3, "ok": true, "wall_ms": 3106.4, "err": null}
+{"t": 119.9, "cmd": "build", "n": 4, "ok": true, "rc": 0, "engine_wall_ms": 957.1, "report": "OK [934.26ms] parts=1\n- jug: V=12312 F=24624 WT=ok NM=0 B=0 g=1 vol=1.597 bbox=[-1.00,-1.00,0.00]..[1.31,1.00,3.00] size=[2.31,2.00,3.00]\n  tags: bottom(188) loft(14540) smooth(2198) sweep(7506) top(192)\ndiff: +jug (vol=1.597)\n"}
+{"t": 123.17, "cmd": "preview", "n": 4, "ok": true, "wall_ms": 3012.6, "err": null}

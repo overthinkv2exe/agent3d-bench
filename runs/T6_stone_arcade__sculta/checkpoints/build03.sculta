@@ -1,0 +1,131 @@
+# Small stone arcade
+units("m")
+_k = pi/180 if sin(1) > 0.5 else 1
+
+# ---------- plinth ----------
+_lo = box(7.2, 1.8, 0.2, at=(0,0,0.1)) | bevel(all, 0.018, segs=2)
+_up = box(6.9, 1.5, 0.25, at=(0,0,0.275)) | bevel(all, 0.018, segs=2)
+_gl = [box(0.016, 0.03, 0.3, at=(1.2*i, 0.9*s, 0.1)) for i in range(-2,3) for s in [-1,1]]
+_gt = [box(0.016, 0.17, 0.03, at=(1.2*i, 0.83*s, 0.2)) for i in range(-2,3) for s in [-1,1]]
+_gu = [box(0.016, 0.03, 0.19, at=(2*i, 0.75*s, 0.31)) for i in range(-1,2) for s in [-1,1]]
+_gv = [box(0.016, 1.6, 0.03, at=(2*i, 0, 0.4)) for i in range(-1,2)]
+plinth = add([_lo, _up]) | cut(_gl) | cut(_gt) | cut(_gu) | cut(_gv) | mat("plinth_stone", color=(0.70,0.67,0.61), roughness=0.92)
+
+# ---------- columns ----------
+_bsq = box(0.72, 0.72, 0.11, at=(0,0,0.455)) | bevel(all, 0.012, segs=2)
+_brd = revolve([(0,0.48),(0.31,0.48),(0.31,0.51),(0.328,0.516),(0.341,0.532),(0.346,0.55),(0.341,0.568),(0.328,0.584),(0.31,0.59),(0.288,0.594),(0.288,0.604),(0.266,0.616),(0.256,0.634),(0.260,0.650),(0.272,0.660),(0.272,0.668),(0.284,0.676),(0.290,0.692),(0.284,0.708),(0.270,0.716),(0.236,0.720),(0.236,0.740),(0,0.740)], segs=64)
+_base = add(_bsq, _brd) | smooth(angle=40) | mat("trim_stone", color=(0.88,0.82,0.70), roughness=0.85)
+_shaft = revolve([(0,0.735),(0.224,0.735),(0.217,0.765),(0.215,0.80),(0.2118,1.180),(0.203,1.188),(0.2115,1.196),(0.204,1.640),(0.195,1.648),(0.2035,1.656),(0.192,2.055),(0.195,2.085),(0,2.085)], segs=64) | smooth(angle=30) | mat("shaft_stone", color=(0.78,0.64,0.49), roughness=0.8)
+
+def _cp(r, s, t, a) = (1-t)*r + t*s/(abs(cos(a*_k)) if abs(cos(a*_k)) > abs(sin(a*_k)) else abs(sin(a*_k)))
+def _cs(r, s, t) = [(_cp(r,s,t,i*7.5)*cos(i*7.5*_k), _cp(r,s,t,i*7.5)*sin(i*7.5*_k)) for i in range(48)]
+_bell = loft([(2.10,_cs(0.20,0.20,0)),(2.15,_cs(0.205,0.205,0.04)),(2.20,_cs(0.218,0.218,0.14)),(2.25,_cs(0.238,0.238,0.32)),(2.30,_cs(0.264,0.264,0.56)),(2.34,_cs(0.290,0.290,0.80)),(2.37,_cs(0.308,0.308,0.95)),(2.385,_cs(0.312,0.312,1))])
+_neck = revolve([(0,2.075),(0.205,2.075),(0.222,2.081),(0.232,2.096),(0.232,2.104),(0.222,2.119),(0.205,2.125),(0,2.125)], segs=64)
+_ab1 = box(0.67, 0.67, 0.05, at=(0,0,2.40)) | bevel(all, 0.008)
+_ab2 = box(0.74, 0.74, 0.085, at=(0,0,2.4575)) | bevel(all, 0.012, segs=2)
+_cap = add([_bell, _neck, _ab1, _ab2]) | smooth(angle=32) | mat("trim_stone", color=(0.88,0.82,0.70), roughness=0.85)
+
+column_1_base = _base | move(-3,0,0)
+column_2_base = _base | move(-1,0,0)
+column_3_base = _base | move(1,0,0)
+column_4_base = _base | move(3,0,0)
+column_1_shaft = _shaft | move(-3,0,0)
+column_2_shaft = _shaft | move(-1,0,0)
+column_3_shaft = _shaft | move(1,0,0)
+column_4_shaft = _shaft | move(3,0,0)
+column_1_capital = _cap | move(-3,0,0)
+column_2_capital = _cap | move(-1,0,0)
+column_3_capital = _cap | move(1,0,0)
+column_4_capital = _cap | move(3,0,0)
+
+# ---------- arches ----------
+_ri = 0.79
+_ro = 0.99
+_ka = 11.5
+_da = (90 - _ka)/6
+_g = 1.1
+def _seg(ri, ro, a0, a1, n) = [(ro*cos((a0+(a1-a0)*i/n)*_k), ro*sin((a0+(a1-a0)*i/n)*_k)) for i in range(n+1)] + [(ri*cos((a1-(a1-a0)*i/n)*_k), ri*sin((a1-(a1-a0)*i/n)*_k)) for i in range(n+1)]
+def _w(a0, a1) = extrude2d(_seg(_ri,_ro,a0,a1,4), -0.34, 0.34, plane="xz") | bevel(sharp, 0.012)
+def _light(m) = m | mat("voussoir_light", color=(0.90,0.83,0.69), roughness=0.85)
+def _warm(m) = m | mat("voussoir_warm", color=(0.74,0.51,0.36), roughness=0.88)
+_r1 = _w(0, _da-_g/2) | _warm() | move(0,0,2.5)
+_r2 = _w(_da+_g/2, 2*_da-_g/2) | _light() | move(0,0,2.5)
+_r3 = _w(2*_da+_g/2, 3*_da-_g/2) | _warm() | move(0,0,2.5)
+_r4 = _w(3*_da+_g/2, 4*_da-_g/2) | _light() | move(0,0,2.5)
+_r5 = _w(4*_da+_g/2, 5*_da-_g/2) | _warm() | move(0,0,2.5)
+_r6 = _w(5*_da+_g/2, 6*_da-_g/2) | _light() | move(0,0,2.5)
+_l1 = _w(180-_da+_g/2, 180) | _warm() | move(0,0,2.5)
+_l2 = _w(180-2*_da+_g/2, 180-_da-_g/2) | _light() | move(0,0,2.5)
+_l3 = _w(180-3*_da+_g/2, 180-2*_da-_g/2) | _warm() | move(0,0,2.5)
+_l4 = _w(180-4*_da+_g/2, 180-3*_da-_g/2) | _light() | move(0,0,2.5)
+_l5 = _w(180-5*_da+_g/2, 180-4*_da-_g/2) | _warm() | move(0,0,2.5)
+_l6 = _w(180-6*_da+_g/2, 180-5*_da-_g/2) | _light() | move(0,0,2.5)
+
+def _key(a, rb, zt, d) = extrude2d([(-zt*tan(a*_k), zt), (-rb*sin(a*_k), rb*cos(a*_k)), (-rb*sin(a*_k/2), rb*cos(a*_k/2)), (0, rb), (rb*sin(a*_k/2), rb*cos(a*_k/2)), (rb*sin(a*_k), rb*cos(a*_k)), (zt*tan(a*_k), zt)], -d, d, plane="xz")
+_ks = _key(_ka-0.3, 0.76, 1.16, 0.40) | bevel(sharp, 0.016, segs=2) | mat("trim_stone", color=(0.88,0.82,0.70), roughness=0.85) | move(0,0,2.5)
+_mort = extrude2d(_seg(0.805,0.975,0,180,48), -0.322, 0.322, plane="xz") | mat("mortar", color=(0.42,0.37,0.30), roughness=0.98) | move(0,0,2.5)
+
+_arch_1_mortar = _mort | move(-2,0,0)
+_arch_1_keystone = _ks | move(-2,0,0)
+_arch_1_stone_1 = _l1 | move(-2,0,0)
+_arch_1_stone_2 = _l2 | move(-2,0,0)
+_arch_1_stone_3 = _l3 | move(-2,0,0)
+_arch_1_stone_4 = _l4 | move(-2,0,0)
+_arch_1_stone_5 = _l5 | move(-2,0,0)
+_arch_1_stone_6 = _l6 | move(-2,0,0)
+_arch_1_stone_7 = _r6 | move(-2,0,0)
+_arch_1_stone_8 = _r5 | move(-2,0,0)
+_arch_1_stone_9 = _r4 | move(-2,0,0)
+_arch_1_stone_10 = _r3 | move(-2,0,0)
+_arch_1_stone_11 = _r2 | move(-2,0,0)
+_arch_1_stone_12 = _r1 | move(-2,0,0)
+_arch_2_mortar = _mort | move(0,0,0)
+_arch_2_keystone = _ks | move(0,0,0)
+_arch_2_stone_1 = _l1 | move(0,0,0)
+_arch_2_stone_2 = _l2 | move(0,0,0)
+_arch_2_stone_3 = _l3 | move(0,0,0)
+_arch_2_stone_4 = _l4 | move(0,0,0)
+_arch_2_stone_5 = _l5 | move(0,0,0)
+_arch_2_stone_6 = _l6 | move(0,0,0)
+_arch_2_stone_7 = _r6 | move(0,0,0)
+_arch_2_stone_8 = _r5 | move(0,0,0)
+_arch_2_stone_9 = _r4 | move(0,0,0)
+_arch_2_stone_10 = _r3 | move(0,0,0)
+_arch_2_stone_11 = _r2 | move(0,0,0)
+_arch_2_stone_12 = _r1 | move(0,0,0)
+_arch_3_mortar = _mort | move(2,0,0)
+_arch_3_keystone = _ks | move(2,0,0)
+_arch_3_stone_1 = _l1 | move(2,0,0)
+_arch_3_stone_2 = _l2 | move(2,0,0)
+_arch_3_stone_3 = _l3 | move(2,0,0)
+_arch_3_stone_4 = _l4 | move(2,0,0)
+_arch_3_stone_5 = _l5 | move(2,0,0)
+_arch_3_stone_6 = _l6 | move(2,0,0)
+_arch_3_stone_7 = _r6 | move(2,0,0)
+_arch_3_stone_8 = _r5 | move(2,0,0)
+_arch_3_stone_9 = _r4 | move(2,0,0)
+_arch_3_stone_10 = _r3 | move(2,0,0)
+_arch_3_stone_11 = _r2 | move(2,0,0)
+_arch_3_stone_12 = _r1 | move(2,0,0)
+
+# ---------- wall ----------
+_void = add(cyl(0.97, 2, segs=96, axis=y, at=(0,0,2.5)), _key(_ka-0.9, 0.7, 1.15, 1) | move(0,0,2.5))
+_v1 = _void | move(-2,0,0)
+_v2 = _void | move(0,0,0)
+_v3 = _void | move(2,0,0)
+wall = box(6.64, 0.572, 1.3, at=(0,0,3.15)) | cut(_v1) | cut(_v2) | cut(_v3) | mat("mortar", color=(0.42,0.37,0.30), roughness=0.98)
+_bk = [(-3.345,-2,0,0),(-2,0,0,1),(0,2,0,2),(2,3.345,0,1), (-3.345,-2,1,1),(-2,0,1,2),(0,2,1,0),(2,3.345,1,2), (-3.345,-3,2,2),(-3,-2,2,0),(-2,-1,2,1),(-1,0,2,0),(0,1,2,2),(1,2,2,1),(2,3,2,0),(3,3.345,2,1), (-3.345,-2.7,3,1),(-2.7,-1.3,3,2),(-1.3,-0.7,3,2),(-0.7,0.7,3,1),(0.7,1.3,3,0),(1.3,2.7,3,2),(2.7,3.345,3,0), (-3.345,-3,4,0),(-3,-2.5,4,2),(-2.5,-1.5,4,0),(-1.5,-1,4,1),(-1,-0.5,4,0),(-0.5,0.5,4,2),(0.5,1,4,1),(1,1.5,4,0),(1.5,2.5,4,1),(2.5,3,4,2),(3,3.345,4,1)]
+def _b(x0, x1, c) = box(x1-x0-0.014, 0.62, 0.246, at=((x0+x1)/2, 0, 2.63+0.26*c)) | bevel(all, 0.012)
+wall_stones_a = add([_b(p,q,c) for (p,q,c,t) in _bk if t == 0]) | cut(_v1) | cut(_v2) | cut(_v3) | mat("wall_buff", color=(0.83,0.74,0.59), roughness=0.9)
+wall_stones_b = add([_b(p,q,c) for (p,q,c,t) in _bk if t == 1]) | cut(_v1) | cut(_v2) | cut(_v3) | mat("wall_ochre", color=(0.78,0.67,0.51), roughness=0.9)
+wall_stones_c = add([_b(p,q,c) for (p,q,c,t) in _bk if t == 2]) | cut(_v1) | cut(_v2) | cut(_v3) | mat("wall_grey", color=(0.76,0.70,0.59), roughness=0.9)
+
+# ---------- cornice ----------
+_pu = [(0.05,3.80),(0.05,3.90),(0.13,3.90),(0.134,3.92),(0.146,3.942),(0.164,3.958),(0.185,3.965),(0.22,3.965),(0.22,4.035),(0.228,4.038),(0.238,4.048),(0.246,4.062),(0.26,4.072),(0.26,4.10)]
+_pd = [(0.26,4.10),(0.26,4.072),(0.246,4.062),(0.238,4.048),(0.228,4.038),(0.22,4.035),(0.22,3.965),(0.185,3.965),(0.164,3.958),(0.146,3.942),(0.134,3.92),(0.13,3.90),(0.05,3.90),(0.05,3.80)]
+def _prof(h) = [(h+o, z) for (o,z) in _pu] + [(-h-o, z) for (o,z) in _pd]
+_cx = extrude2d(_prof(3.34), -1, 1, plane="xz")
+_cy = extrude2d(_prof(0.31), -4, 4, plane="yz")
+_df = [box(0.09, 0.13, 0.085, at=(-3.4+0.2*i, 0.355*s, 3.8625)) for i in range(35) for s in [-1,1]]
+_ds = [box(0.13, 0.09, 0.085, at=(3.385*s, 0.187*j, 3.8625)) for j in range(-1,2) for s in [-1,1]]
+cornice = _cx | intersect(_cy) | add(_df) | add(_ds) | smooth(angle=30) | mat("trim_stone", color=(0.88,0.82,0.70), roughness=0.85)

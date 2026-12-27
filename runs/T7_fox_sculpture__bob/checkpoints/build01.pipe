@@ -1,0 +1,60 @@
+# Seated low-poly fox on a moulded pedestal. Front is -Y.
+def _st(i, j, n) = 2*pi*(i + 0.5 - 0.5*j)/n
+# horizontal elliptical ring, half-step stagger per ring gives triangular facets
+def _ring(x, y, z, rx, ry, n, j) = [(x + rx*cos(_st(i,j,n)), y + ry*sin(_st(i,j,n)), z) for i in range(n)]
+# ring in the XZ plane (for forms running along Y)
+def _ringy(x, y, z, rx, rz, n, j) = [(x + rx*cos(_st(i,j,n)), y, z + rz*sin(_st(i,j,n))) for i in range(n)]
+# head section: half width, bottom, top; cheeks widest below the middle
+def _hs(y, w, b, t) = [(0.42*w,y,t), (0.84*w,y,b+0.76*(t-b)), (w,y,b+0.42*(t-b)), (0.72*w,y,b+0.12*(t-b)), (0.3*w,y,b), (-0.3*w,y,b), (-0.72*w,y,b+0.12*(t-b)), (-w,y,b+0.42*(t-b)), (-0.84*w,y,b+0.76*(t-b)), (-0.42*w,y,t)]
+
+# ---------- pedestal ----------
+pedestal = revolve([(0,0),(0.88,0),(0.88,0.075),(0.845,0.105),(0.80,0.12),(0.80,0.185),(0.845,0.20),(0.86,0.225),(0.86,0.265),(0.835,0.30),(0,0.30)], segs=32) | flat() | mat("base_slate", color=(0.17,0.20,0.24), roughness=0.55)
+pedestal_band = revolve([(0.77,0.13),(0.822,0.13),(0.835,0.152),(0.822,0.175),(0.77,0.175),(0.77,0.13)], segs=32) | flat() | mat("brass")
+
+# ---------- body ----------
+_bs = [(0.27,0.17,0.38,0.40),(0.46,0.18,0.46,0.46),(0.70,0.14,0.44,0.44),(0.94,0.05,0.375,0.39),(1.17,-0.04,0.315,0.33),(1.36,-0.07,0.25,0.265),(1.58,-0.04,0.19,0.20)]
+def _bodyf(g) = loft([_ring(0, _bs[j][1], _bs[j][0], _bs[j][2]+g, _bs[j][3]+g, 12, j) for j in range(7)])
+_hq = [(0.27,-0.02,0.10,0.24),(0.40,0.0,0.18,0.35),(0.58,0.04,0.19,0.35),(0.76,0.10,0.14,0.26),(0.90,0.15,0.05,0.10)]
+def _haunch(s) = loft([_ring(s*0.35, _hq[j][1], _hq[j][0], _hq[j][2], _hq[j][3], 10, j) for j in range(5)])
+body = _bodyf(0) | add(_haunch(-1)) | add(_haunch(1)) | flat() | mat("fur_orange", color=(0.85,0.36,0.10), roughness=0.7)
+
+_bib = extrude2d([(-0.16,1.60),(-0.25,1.36),(-0.19,1.30),(-0.225,1.14),(-0.15,1.10),(-0.16,0.95),(-0.08,0.90),(0,0.70),(0.08,0.90),(0.16,0.95),(0.15,1.10),(0.225,1.14),(0.19,1.30),(0.25,1.36),(0.16,1.60)], 0.08, 0.8) | rot(90,0,0)
+chest = _bodyf(0.028) | intersect(_bib) | flat() | mat("fur_cream", color=(0.96,0.90,0.78), roughness=0.75)
+
+# ---------- legs ----------
+def _leg(s) = loft([_ring(s*0.15,-0.36,0.52,0.082,0.088,8,0), _ring(s*0.155,-0.35,0.72,0.095,0.10,8,1), _ring(s*0.17,-0.30,0.92,0.115,0.13,8,2), _ring(s*0.18,-0.22,1.10,0.08,0.10,8,3)]) | flat() | mat("fur_orange", color=(0.85,0.36,0.10), roughness=0.7)
+def _paw(x, y, w) = loft([_ringy(x,y+0.10,0.375,0.6*w,0.08,8,0), _ringy(x,y+0.02,0.39,w,0.098,8,0), _ringy(x,y-0.12,0.375,1.08*w,0.082,8,0), _ringy(x,y-0.21,0.352,0.65*w,0.05,8,0)])
+def _sock(s) = loft([_ring(s*0.15,-0.37,0.34,0.082,0.085,8,1), _ring(s*0.15,-0.36,0.58,0.094,0.10,8,2)]) | add(_paw(s*0.15,-0.40,0.105)) | flat() | mat("sock_dark", color=(0.13,0.09,0.08), roughness=0.7)
+leg_fl = _leg(-1)
+leg_fr = _leg(1)
+leg_fl_paw = _sock(-1)
+leg_fr_paw = _sock(1)
+hind_paw_l = _paw(-0.37,-0.28,0.10) | flat() | mat("sock_dark", color=(0.13,0.09,0.08), roughness=0.7)
+hind_paw_r = _paw(0.37,-0.28,0.10) | flat() | mat("sock_dark", color=(0.13,0.09,0.08), roughness=0.7)
+
+# ---------- head ----------
+def _tuft(s) = loft([[(s*0.20,-0.16,1.80),(s*0.20,0.10,1.76),(s*0.16,0.06,1.50),(s*0.16,-0.14,1.50)], [(s*0.43,0.07,1.53)]])
+_hf = loft([_hs(0.24,0.12,1.60,1.82), _hs(0.13,0.25,1.50,1.93), _hs(-0.06,0.325,1.46,1.985), _hs(-0.23,0.265,1.47,1.90), _hs(-0.37,0.15,1.485,1.76)]) | add(_tuft(-1)) | add(_tuft(1))
+_sf = loft([_hs(-0.28,0.165,1.488,1.78), _hs(-0.38,0.132,1.488,1.742), _hs(-0.54,0.088,1.50,1.685), _hs(-0.68,0.05,1.53,1.645)])
+_mk = extrude2d([(-0.7,1.2),(0.7,1.2),(0.7,2.03),(0.13,1.625),(0.0,1.60),(-0.13,1.625),(-0.7,2.03)], 0.0, 1.0) | rot(90,0,0)
+head = _hf | cut(_mk) | flat() | mat("fur_orange", color=(0.85,0.36,0.10), roughness=0.7)
+head_mask = _hf | intersect(_mk) | flat() | mat("fur_cream", color=(0.96,0.90,0.78), roughness=0.75)
+snout = _sf | cut(_mk) | flat() | mat("fur_orange", color=(0.85,0.36,0.10), roughness=0.7)
+snout_lower = _sf | intersect(_mk) | flat() | mat("fur_cream", color=(0.96,0.90,0.78), roughness=0.75)
+nose = icosphere(1,1) | scale(0.055,0.05,0.042) | move(0,-0.69,1.625) | flat() | mat("nose_black", color=(0.03,0.03,0.035), roughness=0.3)
+def _eye(s) = icosphere(1,1) | scale(0.056,0.035,0.036) | rot(0,s*-24,0) | rot(0,0,s*38) | move(s*0.165,-0.285,1.765) | flat() | mat("eye_black", color=(0.03,0.03,0.035), roughness=0.2)
+eye_l = _eye(-1)
+eye_r = _eye(1)
+
+# ---------- ears ----------
+def _ear(s) = loft([[(s*0.06,-0.06,1.86),(s*0.17,-0.10,1.84),(s*0.30,-0.05,1.80),(s*0.27,0.09,1.80),(s*0.10,0.09,1.86)], [(s*0.105,-0.045,2.08),(s*0.19,-0.065,2.08),(s*0.30,-0.02,2.08),(s*0.265,0.07,2.08),(s*0.14,0.07,2.08)], [(s*0.255,0.02,2.40)]]) | flat() | mat("fur_orange", color=(0.85,0.36,0.10), roughness=0.7)
+def _earin(s) = loft([[(s*0.115,-0.10,1.93),(s*0.26,-0.085,1.92),(s*0.24,0.0,1.92),(s*0.14,0.0,1.93)], [(s*0.145,-0.072,2.08),(s*0.262,-0.058,2.08),(s*0.25,0.0,2.08),(s*0.16,0.0,2.08)], [(s*0.238,-0.012,2.31)]]) | flat() | mat("sock_dark", color=(0.13,0.09,0.08), roughness=0.7)
+ear_l = _ear(-1)
+ear_r = _ear(1)
+ear_l_inner = _earin(-1)
+ear_r_inner = _earin(1)
+
+# ---------- tail ----------
+_tp = [(0.02,0.50,0.46),(0.24,0.575,0.46),(0.46,0.47,0.475),(0.60,0.27,0.49),(0.645,0.03,0.49),(0.60,-0.19,0.475),(0.52,-0.36,0.46)]
+tail = tube(_tp, r=[0.08,0.125,0.165,0.19,0.195,0.18,0.14], segs=8) | flat() | mat("fur_orange", color=(0.85,0.36,0.10), roughness=0.7)
+tail_tip = tube([(0.60,-0.17,0.475),(0.54,-0.32,0.465),(0.44,-0.46,0.45),(0.33,-0.57,0.45),(0.235,-0.645,0.47)], r=[0.15,0.178,0.14,0.08,0.012], segs=8) | flat() | mat("fur_cream", color=(0.96,0.90,0.78), roughness=0.75)

@@ -1,0 +1,80 @@
+{
+ "run_id": "T3_jug__bob",
+ "task": "T3_jug",
+ "engine": "bob",
+ "engine_version": "1.3",
+ "model_requested": "claude-opus-5-6",
+ "effort": "high",
+ "cli_version": "2.1.358",
+ "start": "2026-12-26T00:26:09+01:00",
+ "end": "2026-12-26T00:28:25+01:00",
+ "agent_wall_s": 136.5,
+ "timed_out": false,
+ "exit_code": 0,
+ "has_glb": true,
+ "builds": 4,
+ "builds_failed": 1,
+ "previews": 3,
+ "docs_calls": 3,
+ "engine_wall_ms_total": 1337.5,
+ "engine_wall_ms_last_ok": 396.4,
+ "preview_wall_ms_total": 8152.1,
+ "manual_intervention_s": 0,
+ "status": "completed",
+ "api_responses": 10,
+ "models_seen": [
+  "claude-opus-5-6"
+ ],
+ "tokens": {
+  "output": 13101,
+  "thinking_of_output": 7839,
+  "input_uncached": 20,
+  "cache_write_5m": 0,
+  "cache_write_1h": 27036,
+  "cache_write_unsplit": 0,
+  "cache_read": 206754
+ },
+ "est_api_list_usd": 0.51974,
+ "crosscheck": {
+  "modelUsage_output": 13101,
+  "matches": true,
+  "cli_reported_usd": 0.5197388,
+  "modelUsage_models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "tool_calls": {
+  "Bash": 8,
+  "Write": 1,
+  "Edit": 11,
+  "Read": 3
+ },
+ "tool_errors": 2,
+ "permission_denials": 1,
+ "api_retries": 0,
+ "num_turns": 24,
+ "api_duration_ms": 123396,
+ "unparsed_lines": 0,
+ "load": {
+  "cpu_pct_before": 40.3,
+  "cpu_pct_mean": 39.9,
+  "cpu_pct_max": 69.1,
+  "ram_used_gb_mean": 32.2
+ },
+ "prompt_sha256": "2704cc8712e7121201f11a7c0eedb5f1afcc0a39eafa87ce5f7d66e22dd9ff94",
+ "harness_config_sha256": "0a082edfd117e732aa1e33828b055544a5c0d174122c572740eea01325ae93d5",
+ "validation": {
+  "task": "T3_jug",
+  "pass": true,
+  "score": 1.0,
+  "required_passed": "12/12",
+  "reoriented_zero_area_triangles": 0,
+  "triangles": 59716,
+  "mesh_nodes": 1,
+  "textures": 0,
+  "closed_meshes": "1/1",
+  "failed_checks": [],
+  "pass_tolerant": true,
+  "score_tolerant": 1.0
+ }
+}

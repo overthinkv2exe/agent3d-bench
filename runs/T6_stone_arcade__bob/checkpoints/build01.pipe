@@ -1,0 +1,133 @@
+# Three-bay stone arcade. Z up, front -Y.
+_g = 0.006      # half joint width
+_zs = 2.5       # springing
+_wx = 3.26      # wall half length
+_wy = 0.30      # wall half depth
+_cx = [-2, 0, 2]
+
+def _trim(p) = p | mat("limestone_pale", color=(0.86,0.81,0.70), roughness=0.8)
+def _tonea(p) = p | mat("limestone_warm", color=(0.79,0.70,0.55), roughness=0.85)
+def _toneb(p) = p | mat("limestone_tan", color=(0.68,0.57,0.43), roughness=0.88)
+def _base(p) = p | mat("limestone_grey", color=(0.60,0.57,0.52), roughness=0.9)
+def _mort(p) = p | mat("mortar", color=(0.40,0.36,0.31), roughness=0.95)
+
+# ---------- plinth: two steps with block joints
+def _ring(sx, sy, h) = box(sx, sy, h) - box(sx*2, sy-0.228, h-0.128)
+_low = box(7.2, 1.8, 0.2, z0=0) | bevel(top_rim, 0.014)
+ | cut(box(0.012, 2.0, 0.4) - box(0.03, 1.772, 0.372), at=[(-3.6+0.9*i, 0, 0) for i in range(1,8)])
+_up = box(6.86, 1.46, 0.25, z0=0.15) | bevel(top_rim, 0.014)
+ | cut(box(0.012, 1.7, 0.4) - box(0.03, 1.432, 0.372), at=[(-3.15+0.9*i, 0, 0.2) for i in range(0,8)])
+plinth = _base(_low + _up)
+
+# ---------- columns
+def _arc(rc, zc, a, b, a0, a1, n) = [(rc + a*cos(radians(a0+(a1-a0)*i/n)), zc + b*sin(radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
+_prof = [(0,0.50),(0.26,0.50)] + _arc(0.275,0.568,0.05,0.048,-90,90,12)
+ + [(0.262,0.616),(0.262,0.628)] + _arc(0.262,0.650,-0.022,0.022,-90,90,8)
+ + [(0.254,0.672),(0.254,0.682)] + _arc(0.245,0.708,0.03,0.026,-90,90,10)
+ + [(0.232,0.734),(0.232,0.750),(0.220,0.762),(0.213,0.785)]
+ + [(0.211-0.033*(i/12)**1.6, 0.82+1.32*i/12) for i in range(13)]
+ + [(0.184,2.155),(0.184,2.165)] + _arc(0.188,2.183,0.02,0.018,-90,90,8)
+ + [(0.180,2.201),(0.180,2.262),(0.200,2.262),(0.200,2.276),(0.214,2.276),(0.214,2.290)]
+ + _arc(0.214,2.375,0.096,0.085,-88,0,10) + [(0.30,2.392),(0,2.392)]
+_col = revolve(_prof, segs=64)
+ | add(box(0.70,0.70,0.12,z0=0.40) | bevel(all,0.010))
+ | add(box(0.65,0.65,0.05,z0=2.375) | bevel(all,0.006))
+ | add(box(0.72,0.72,0.09,z0=2.41) | bevel(all,0.010))
+ | smooth(35)
+column_1 = _trim(_col | move(-3,0,0))
+column_2 = _trim(_col | move(-1,0,0))
+column_3 = _trim(_col | move(1,0,0))
+column_4 = _trim(_col | move(3,0,0))
+
+# ---------- arches: 5 + keystone + 5 stones
+_ri = 0.80
+_ro = 0.994
+_ka = 9.5
+_st = (90-_ka)/5
+def _p(r, a) = (r*cos(radians(a)), r*sin(radians(a)))
+def _wpts(a0, a1, g0, g1) = [_p(_ro, a0+degrees(g0/_ro) + (a1-a0-degrees((g0+g1)/_ro))*i/6) for i in range(7)] + [_p(_ri, a1-degrees(g1/_ri) - (a1-a0-degrees((g0+g1)/_ri))*i/6) for i in range(7)]
+def _stone(pts, d, c) = extrude2d(pts, -d/2, d/2) | bevel(rim, c) | rot(90,0,0) | move(0,0,_zs)
+_a = [_stone(_wpts(_st*i, _st*(i+1), 0 if i == 0 else _g, _g), 0.68, 0.011) for i in range(5)]
+def _l(s) = s | rot(0,0,180)
+def _kpts(ri, zt, g) = [((zt)*tan(radians(_ka))-g, zt), (-(zt)*tan(radians(_ka))+g, zt)] + [_p(ri, 90+(_ka-degrees(g/ri))*(1-i/3)) for i in range(7)]
+_key = _stone(_kpts(0.775, 1.134, _g), 0.76, 0.014)
+_ringm = pipe(0.982, 0.814, 0.64, segs=96) | rot(90,0,0) | intersect(box(3,2,1.5,z0=0)) | move(0,0,_zs)
+
+arch_1 = _mort(_ringm | move(-2,0,0))
+arch_1_keystone = _trim(_key | move(-2,0,0))
+arch_1_voussoir_1 = _tonea(_l(_a[0]) | move(-2,0,0))
+arch_1_voussoir_2 = _toneb(_l(_a[1]) | move(-2,0,0))
+arch_1_voussoir_3 = _tonea(_l(_a[2]) | move(-2,0,0))
+arch_1_voussoir_4 = _toneb(_l(_a[3]) | move(-2,0,0))
+arch_1_voussoir_5 = _tonea(_l(_a[4]) | move(-2,0,0))
+arch_1_voussoir_6 = _tonea(_a[4] | move(-2,0,0))
+arch_1_voussoir_7 = _toneb(_a[3] | move(-2,0,0))
+arch_1_voussoir_8 = _tonea(_a[2] | move(-2,0,0))
+arch_1_voussoir_9 = _toneb(_a[1] | move(-2,0,0))
+arch_1_voussoir_10 = _tonea(_a[0] | move(-2,0,0))
+
+arch_2 = _mort(_ringm)
+arch_2_keystone = _trim(_key)
+arch_2_voussoir_1 = _tonea(_l(_a[0]))
+arch_2_voussoir_2 = _toneb(_l(_a[1]))
+arch_2_voussoir_3 = _tonea(_l(_a[2]))
+arch_2_voussoir_4 = _toneb(_l(_a[3]))
+arch_2_voussoir_5 = _tonea(_l(_a[4]))
+arch_2_voussoir_6 = _tonea(_a[4])
+arch_2_voussoir_7 = _toneb(_a[3])
+arch_2_voussoir_8 = _tonea(_a[2])
+arch_2_voussoir_9 = _toneb(_a[1])
+arch_2_voussoir_10 = _tonea(_a[0])
+
+arch_3 = _mort(_ringm | move(2,0,0))
+arch_3_keystone = _trim(_key | move(2,0,0))
+arch_3_voussoir_1 = _tonea(_l(_a[0]) | move(2,0,0))
+arch_3_voussoir_2 = _toneb(_l(_a[1]) | move(2,0,0))
+arch_3_voussoir_3 = _tonea(_l(_a[2]) | move(2,0,0))
+arch_3_voussoir_4 = _toneb(_l(_a[3]) | move(2,0,0))
+arch_3_voussoir_5 = _tonea(_l(_a[4]) | move(2,0,0))
+arch_3_voussoir_6 = _tonea(_a[4] | move(2,0,0))
+arch_3_voussoir_7 = _toneb(_a[3] | move(2,0,0))
+arch_3_voussoir_8 = _tonea(_a[2] | move(2,0,0))
+arch_3_voussoir_9 = _toneb(_a[1] | move(2,0,0))
+arch_3_voussoir_10 = _tonea(_a[0] | move(2,0,0))
+
+# ---------- wall: mortar core + ashlar blocks standing 15 mm proud of it
+wall = _mort(box(2*_wx-0.03, 2*_wy-0.03, 1.3, z0=_zs)
+ | cut(cyl(0.95, 2, axis=y, segs=96), at=[(c,0,_zs) for c in _cx]))
+
+_z = [2.5, 3.07, 3.355, 3.64, 3.8]
+def _blk(x0, x1, k0, k1) = _blk2(x0 + (0 if x0 < -3.2 else _g), x1 - (0 if x1 > 3.2 else _g), k0 + (0 if k0 < 2.51 else _g), k1 - (0 if k1 > 3.79 else _g))
+def _blk2(x0, x1, z0, z1) = box(x1-x0, 2*_wy, z1-z0) | bevel(all, 0.009) | move((x0+x1)/2, 0, (z0+z1)/2)
+_void = cyl(1.006, 2, axis=y, segs=96)
+_kcut = extrude2d(_kpts(0.7, 1.15, -_g), -1, 1) | rot(90,0,0)
+_x4 = [-3.26,-2.65,-2,-1.35,-0.65,0,0.65,1.35,2,2.65,3.26]
+_x5 = [-3.26,-2.17,-1.085,0,1.085,2.17,3.26]
+def _open(p) = p | cut(_void, at=[(c,0,_zs) for c in _cx]) | cut(_kcut, at=[(c,0,_zs) for c in _cx])
+# end piers have a joint at mid height
+_c1a = [_blk(-3.26,-2.6,2.5,2.785), _blk(2.6,3.26,2.5,2.785), _blk(-0.6-0.8,-0.6,2.5,3.07), _blk(0.6,1.4,2.5,3.07)]
+_c1b = [_blk(-3.26,-2.6,2.785,3.07), _blk(2.6,3.26,2.785,3.07)]
+_c3a = [_blk(-3.26,-2,3.07,3.355), _blk(-1,0,3.07,3.355), _blk(1,2,3.07,3.355)]
+_c3b = [_blk(-2,-1,3.07,3.355), _blk(0,1,3.07,3.355), _blk(2,3.26,3.07,3.355)]
+_c4a = [_blk(_x4[i],_x4[i+1],3.355,3.64) for i in (1,3,5,7,9)]
+_c4b = [_blk(_x4[i],_x4[i+1],3.355,3.64) for i in (0,2,4,6,8)]
+_c5a = [_blk(_x5[i],_x5[i+1],3.64,3.8) for i in (0,2,4)]
+_c5b = [_blk(_x5[i],_x5[i+1],3.64,3.8) for i in (1,3,5)]
+_sa = _c1a + _c3a + _c4a + _c5a
+_sb = _c1b + _c3b + _c4b + _c5b
+wall_stones_a = _tonea(_open(join(_sa[0], [_sa[i] for i in range(1,len(_sa))])))
+wall_stones_b = _toneb(_open(join(_sb[0], [_sb[i] for i in range(1,len(_sb))])))
+
+# ---------- cornice: mitred moulding = intersection of two extrusions, plus dentils
+_m = [(0.025,3.80),(0.025,3.835),(0.04,3.845),(0.04,3.93),(0.095,3.93),(0.095,3.945)]
+ + [(0.10+0.05*(1-cos(radians(90*i/6))), 3.945+0.035*sin(radians(90*i/6))) for i in range(7)]
+ + [(0.185,3.98),(0.185,4.035),(0.195,4.035),(0.195,4.045)]
+ + [(0.20+0.045*(0.5-0.5*cos(radians(180*i/8))), 4.045+0.04*i/8) for i in range(9)]
+ + [(0.25,4.085),(0.25,4.10)]
+def _sym(h) = [(h+p[0], p[1]) for p in _m] + [(-h-_m[len(_m)-1-i][0], _m[len(_m)-1-i][1]) for i in range(len(_m))]
+_alongx = extrude2d(_sym(_wy), -4, 4) | rot(90,0,90)
+_alongy = extrude2d(_sym(_wx), -1, 1) | rot(90,0,0)
+cornice = _trim((_alongx * _alongy)
+ | add(box(0.07,0.115,0.085), at=[(-3.31+0.1324*i, s*0.3275, 3.8925) for i in range(51) for s in (-1,1)])
+ | add(box(0.115,0.07,0.085), at=[(s*3.2875, -0.35+0.14*i, 3.8925) for i in range(1,5) for s in (-1,1)])
+ | smooth(30))

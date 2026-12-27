@@ -1,0 +1,80 @@
+{
+ "run_id": "T7_fox_sculpture__blender",
+ "task": "T7_fox_sculpture",
+ "engine": "blender",
+ "engine_version": "4.5.10 LTS (6dc0b208d1b5)",
+ "model_requested": "claude-opus-5-6",
+ "effort": "high",
+ "cli_version": "2.1.358",
+ "start": "2026-12-26T01:08:13+01:00",
+ "end": "2026-12-26T01:10:28+01:00",
+ "agent_wall_s": 134.1,
+ "timed_out": false,
+ "exit_code": 0,
+ "has_glb": true,
+ "builds": 2,
+ "builds_failed": 0,
+ "previews": 2,
+ "docs_calls": 0,
+ "engine_wall_ms_total": 4743.7,
+ "engine_wall_ms_last_ok": 2511.7,
+ "preview_wall_ms_total": 6728.1,
+ "manual_intervention_s": 0,
+ "status": "completed",
+ "api_responses": 5,
+ "models_seen": [
+  "claude-opus-5-6"
+ ],
+ "tokens": {
+  "output": 14499,
+  "thinking_of_output": 6003,
+  "input_uncached": 10,
+  "cache_write_5m": 0,
+  "cache_write_1h": 23563,
+  "cache_write_unsplit": 0,
+  "cache_read": 80714
+ },
+ "est_api_list_usd": 0.49467,
+ "crosscheck": {
+  "modelUsage_output": 14499,
+  "matches": true,
+  "cli_reported_usd": 0.4946668,
+  "modelUsage_models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "tool_calls": {
+  "Write": 1,
+  "Bash": 3,
+  "Read": 2,
+  "Edit": 3
+ },
+ "tool_errors": 1,
+ "permission_denials": 1,
+ "api_retries": 0,
+ "num_turns": 10,
+ "api_duration_ms": 120567,
+ "unparsed_lines": 0,
+ "load": {
+  "cpu_pct_before": 84.9,
+  "cpu_pct_mean": 45.1,
+  "cpu_pct_max": 92.3,
+  "ram_used_gb_mean": 30.2
+ },
+ "prompt_sha256": "9cfeee5fdcc609e830af93618fadb00a6a605984fafdad8fb5c6bcacc6bbdbfd",
+ "harness_config_sha256": "0a082edfd117e732aa1e33828b055544a5c0d174122c572740eea01325ae93d5",
+ "validation": {
+  "task": "T7_fox_sculpture",
+  "pass": true,
+  "score": 1.0,
+  "required_passed": "11/11",
+  "reoriented_zero_area_triangles": 0,
+  "triangles": 2722,
+  "mesh_nodes": 24,
+  "textures": 0,
+  "closed_meshes": "24/24",
+  "failed_checks": [],
+  "pass_tolerant": true,
+  "score_tolerant": 1.0
+ }
+}

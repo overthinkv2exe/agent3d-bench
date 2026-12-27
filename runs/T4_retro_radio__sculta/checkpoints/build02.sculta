@@ -1,0 +1,99 @@
+# 1960s portable radio. Front = -Y, Z up.
+_k = 1 if sin(90) > 0.95 else pi/180
+_zc = 1.0
+
+# --- helpers: rounded slabs lofted along depth, then stood upright facing -Y
+def _up(m, x=0, z=0) = m | rot(90,0,0) | move(x,0,z)
+def _slab(w, h, r, yb, yf, b, x=0, z=0) = _up(loft([(0-yb, rect2d(w,h,r=r)), (0-yf-b, rect2d(w,h,r=r)), (0-yf-0.3*b, rect2d(w-0.6*b,h-0.6*b,r=r-0.3*b)), (0-yf, rect2d(w-2*b,h-2*b,r=r-b))]), x, z)
+def _block(w, h, r, yb, yf, x=0, z=0) = _up(extrude2d(rect2d(w,h,r=r), 0-yb, 0-yf), x, z)
+def _disc(r, yb, yf, b, x=0, z=0) = _up(revolve([(0,0-yb),(r,0-yb),(r,0-yf-b),(r-0.3*b,0-yf-0.3*b),(r-b,0-yf),(0,0-yf)], segs=48), x, z)
+
+# --- case
+_R = 0.10
+_c = 0.20
+def _sec(i) = rect2d(3.0-2*_R*(1-sin(i*15*_k)), 1.8-2*_R*(1-sin(i*15*_k)), r=_c-_R*(1-sin(i*15*_k)), segs=10)
+_low = [(0-0.45+_R*(1-cos(i*15*_k)), _sec(i)) for i in range(7)]
+_high = [(0.45-_R*(1-cos((6-i)*15*_k)), _sec(6-i)) for i in range(7)]
+_shell = _up(loft(_low + _high), 0, _zc)
+
+_gx = -0.60
+_gz = 1.0
+_dx = 0.70
+_dz = 1.34
+_kz = 0.68
+
+body = _shell | cut(_block(2.72,1.52,0.14,-0.39,-0.60,0,_zc)) | cut(_block(1.26,1.16,0.07,-0.33,-0.60,_gx,_gz)) | cut(_block(2.50,1.30,0.12,0.60,0.41,0,_zc)) | smooth(40) | mat("case_teal", color=(0.06,0.34,0.34), roughness=0.42)
+
+faceplate = _slab(2.70,1.50,0.13,-0.38,-0.42,0.004,0,_zc) | cut(_block(1.27,1.17,0.07,-0.30,-0.60,_gx,_gz)) | smooth(35) | mat("cream_enamel", color=(0.92,0.84,0.67), roughness=0.45)
+trim = _slab(2.74,1.54,0.15,-0.40,-0.462,0.010,0,_zc) | cut(_block(2.66,1.46,0.11,-0.30,-0.60,0,_zc)) | smooth(35) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+
+# --- speaker grille
+grille_frame = _slab(1.30,1.20,0.08,-0.335,-0.475,0.012,_gx,_gz) | cut(_block(1.21,1.11,0.045,-0.20,-0.60,_gx,_gz)) | smooth(35) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+grille_back = _block(1.25,1.15,0.06,-0.32,-0.35,_gx,_gz) | mat("speaker_cloth", color=(0.018,0.015,0.013), roughness=0.95)
+_slat = _slab(1.23,0.038,0.012,-0.345,-0.452,0.010) | smooth(35) | mat("brass", color=(0.78,0.55,0.24), metallic=0.75, roughness=0.32)
+grille_slat = inst(_slat, at=[(_gx,0,_gz-0.49+i*0.07) for i in range(15)], name="grille_slat")
+
+# --- tuning dial
+dial_bezel = _slab(1.08,0.52,0.08,-0.41,-0.485,0.014,_dx,_dz) | cut(_block(0.98,0.42,0.045,-0.30,-0.60,_dx,_dz)) | smooth(35) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+dial = _block(1.02,0.46,0.05,-0.41,-0.430,_dx,_dz) | mat("dial_black", color=(0.012,0.016,0.020), roughness=0.35)
+_ivory = box(0.01,0.01,0.01)
+_tick_a = box(0.011,0.016,0.110) | mat("ivory_print", color=(0.90,0.84,0.66), roughness=0.5)
+_tick_b = box(0.007,0.016,0.060) | mat("ivory_print", color=(0.90,0.84,0.66), roughness=0.5)
+dial_tick_major = inst(_tick_a, at=[(_dx-0.42+i*0.105,-0.430,_dz+0.065) for i in range(9)], name="dial_tick_major")
+dial_tick_minor = inst(_tick_b, at=[(_dx-0.3675+i*0.105,-0.430,_dz+0.040) for i in range(8)], name="dial_tick_minor")
+dial_tick_lower = inst(_tick_b, at=[(_dx-0.42+i*0.07,-0.430,_dz-0.080) for i in range(13)], name="dial_tick_lower")
+dial_line = box(0.90,0.016,0.008,at=[(_dx,-0.430,_dz+0.006),(_dx,-0.430,_dz-0.114)]) | mat("ivory_print", color=(0.90,0.84,0.66), roughness=0.5)
+dial_pointer = box(0.018,0.030,0.43,at=(_dx+0.16,-0.440,_dz)) | mat("pointer_red", color=(0.80,0.02,0.015), roughness=0.35)
+
+# --- knobs: fluted grip, chrome skirt, spun metal cap, index line
+def _flute(R, a) = [((R+a*cos(j*2.5*18*_k))*cos(j*2.5*_k), (R+a*cos(j*2.5*18*_k))*sin(j*2.5*_k)) for j in range(144)]
+def _grip(x) = _up(loft([(0.42,_flute(0.182,0.010)),(0.605,_flute(0.176,0.010)),(0.620,_flute(0.170,0.007)),(0.628,_flute(0.158,0.002))]), x, _kz) | smooth(50) | mat("bakelite", color=(0.045,0.022,0.014), roughness=0.30)
+def _skirt(x) = _disc(0.212,-0.41,-0.448,0.010,x,_kz) | smooth(35) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+def _cap(x) = _disc(0.100,-0.60,-0.642,0.008,x,_kz) | cut(_disc(0.078,-0.634,-0.70,0.001,x,_kz)) | smooth(35) | mat("brass", color=(0.78,0.55,0.24), metallic=0.75, roughness=0.32)
+def _mark(x, a) = box(0.018,0.018,0.050,at=(0,-0.626,0.130)) | rot(0,a,0) | move(x,0,_kz) | mat("ivory_print", color=(0.90,0.84,0.66), roughness=0.5)
+_k1 = 0.41
+_k2 = 0.99
+knob_left = _grip(_k1)
+knob_left_skirt = _skirt(_k1)
+knob_left_cap = _cap(_k1)
+knob_left_mark = _mark(_k1, -40)
+knob_right = _grip(_k2)
+knob_right_skirt = _skirt(_k2)
+knob_right_cap = _cap(_k2)
+knob_right_mark = _mark(_k2, 25)
+_dot = _disc(0.009,-0.41,-0.426,0.002) | mat("bakelite", color=(0.045,0.022,0.014), roughness=0.30)
+knob_scale = inst(_dot, at=[(kx+0.245*sin((i*30-135)*_k),0,_kz+0.245*cos((i*30-135)*_k)) for kx in [_k1,_k2] for i in range(10)], name="knob_scale")
+
+# --- carrying handle
+_hx = 1.10
+_arcL = [(0-_hx+0.16-0.16*cos(i*11.25*_k),0,2.24+0.16*sin(i*11.25*_k)) for i in range(9)]
+_arcR = [(_hx-0.16+0.16*sin(i*11.25*_k),0,2.24+0.16*cos(i*11.25*_k)) for i in range(9)]
+handle = sweep(rect2d(0.06,0.16,r=0.024,segs=5), [(0-_hx,0,1.93)] + _arcL + _arcR + [(_hx,0,1.93)], up=(0,1,0)) | smooth(40) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+def _gs(b) = rect2d(0.12-2*b,0.23-2*b,r=0.05-b,segs=8)
+handle_grip = loft([(-0.80,_gs(0.02)),(-0.794,_gs(0.007)),(-0.78,_gs(0)),(0.78,_gs(0)),(0.794,_gs(0.007)),(0.80,_gs(0.02))]) | rot(0,90,0) | move(0,0,2.40) | smooth(40) | mat("leather", color=(0.36,0.14,0.05), roughness=0.65)
+def _mount(x) = loft([(1.885,rect2d(0.17,0.27,r=0.04)),(1.95,rect2d(0.17,0.27,r=0.04)),(1.965,rect2d(0.14,0.24,r=0.025))]) | move(x,0,0) | smooth(35) | mat("bakelite", color=(0.045,0.022,0.014), roughness=0.30)
+handle_mount_left = _mount(0-_hx)
+handle_mount_right = _mount(_hx)
+
+# --- telescopic antenna, leaning slightly outwards
+_ax = 1.22
+_ay = 0.27
+def _seg(r, z0, z1) = revolve([(0,z0),(r,z0),(r,z1-0.045),(r*1.12,z1-0.04),(r*1.12,z1-0.008),(r*0.95,z1),(0,z1)], segs=32) | rot(0,10,0) | move(_ax,_ay,1.955) | smooth(35) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+antenna_base = revolve([(0,1.885),(0.070,1.885),(0.070,1.925),(0.060,1.940),(0.052,1.975),(0.034,2.000),(0,2.005)], segs=40) | move(_ax,_ay,0) | smooth(40) | mat("bakelite", color=(0.045,0.022,0.014), roughness=0.30)
+antenna_1 = _seg(0.034,0,0.52)
+antenna_2 = _seg(0.025,0.48,0.94)
+antenna_3 = _seg(0.017,0.90,1.32)
+antenna_4 = _seg(0.010,1.28,1.66)
+antenna_tip = sphere(0.026,segs=24) | move(0,0,1.67) | rot(0,10,0) | move(_ax,_ay,1.955) | smooth(60) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+
+# --- feet
+def _foot(x,y) = revolve([(0,0),(0.078,0),(0.088,0.010),(0.100,0.12),(0,0.12)], segs=36) | move(x,y,0) | smooth(35) | mat("rubber", color=(0.02,0.02,0.02), roughness=0.9)
+foot_1 = _foot(-1.15,-0.23)
+foot_2 = _foot(1.15,-0.23)
+foot_3 = _foot(-1.15,0.23)
+foot_4 = _foot(1.15,0.23)
+
+# --- rear cover
+back_panel = _block(2.49,1.29,0.115,0.44,0.40,0,_zc) | cut(box(0.9,0.05,0.03,at=[(sx*0.55,0.445,_zc-0.12+i*0.075) for sx in [-1,1] for i in range(7)])) | mat("bakelite", color=(0.045,0.022,0.014), roughness=0.30)
+_screw = cyl(0.035,0.03,segs=24,axis=y) | mat("chrome", color=(0.80,0.80,0.78), metallic=0.9, roughness=0.22)
+back_screw = inst(_screw, at=[(sx*1.13,0.44,_zc+sz*0.53) for sx in [-1,1] for sz in [-1,1]], name="back_screw")

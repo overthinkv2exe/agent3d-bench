@@ -1,0 +1,163 @@
+{
+ "task": "T2_clevis_joint",
+ "pass": true,
+ "score": 1.0,
+ "required_passed": "24/24",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 4760,
+ "mesh_nodes": 4,
+ "textures": 0,
+ "closed_meshes": "4/4",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "4 mesh nodes"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "4 found"
+  },
+  {
+   "id": "base_single_watertight",
+   "ok": true,
+   "required": true,
+   "detail": "watertight=True winding=True pieces=1 volume=3.1434"
+  },
+  {
+   "id": "base_bbox",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.01"
+  },
+  {
+   "id": "base_genus",
+   "ok": true,
+   "required": true,
+   "detail": "genus 6, expected 6"
+  },
+  {
+   "id": "base_volume",
+   "ok": true,
+   "required": true,
+   "detail": "3.1434 vs 3.1434"
+  },
+  {
+   "id": "arm_single_watertight",
+   "ok": true,
+   "required": true,
+   "detail": "watertight=True winding=True pieces=1 volume=0.8275"
+  },
+  {
+   "id": "arm_bbox",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0001, tolerance 0.01"
+  },
+  {
+   "id": "arm_genus",
+   "ok": true,
+   "required": true,
+   "detail": "genus 2, expected 2"
+  },
+  {
+   "id": "arm_volume",
+   "ok": true,
+   "required": true,
+   "detail": "0.8275 vs 0.8275"
+  },
+  {
+   "id": "pin_single_watertight",
+   "ok": true,
+   "required": true,
+   "detail": "watertight=True winding=True pieces=1 volume=0.4089"
+  },
+  {
+   "id": "pin_bbox",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.01"
+  },
+  {
+   "id": "pin_genus",
+   "ok": true,
+   "required": true,
+   "detail": "genus 0, expected 0"
+  },
+  {
+   "id": "pin_volume",
+   "ok": true,
+   "required": true,
+   "detail": "0.4089 vs 0.4090"
+  },
+  {
+   "id": "clip_single_watertight",
+   "ok": true,
+   "required": true,
+   "detail": "watertight=True winding=True pieces=1 volume=0.0241"
+  },
+  {
+   "id": "clip_bbox",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.01"
+  },
+  {
+   "id": "clip_genus",
+   "ok": true,
+   "required": true,
+   "detail": "genus 1, expected 1"
+  },
+  {
+   "id": "clip_volume",
+   "ok": true,
+   "required": true,
+   "detail": "0.0241 vs 0.0241"
+  },
+  {
+   "id": "base_iou_ge_0.97",
+   "ok": true,
+   "required": true,
+   "detail": "IoU 0.9999204620787111"
+  },
+  {
+   "id": "arm_iou_ge_0.97",
+   "ok": true,
+   "required": true,
+   "detail": "IoU 0.9997248437952668"
+  },
+  {
+   "id": "pin_iou_ge_0.97",
+   "ok": true,
+   "required": true,
+   "detail": "IoU 0.9995924535993814"
+  },
+  {
+   "id": "clip_iou_ge_0.97",
+   "ok": true,
+   "required": true,
+   "detail": "IoU 0.9988754209187118"
+  },
+  {
+   "id": "no_interference",
+   "ok": true,
+   "required": true,
+   "detail": "all intersection volumes are 0"
+  },
+  {
+   "id": "materials_ge_3",
+   "ok": true,
+   "required": true,
+   "detail": "4 distinct base colours"
+  },
+  {
+   "id": "no_extra_parts",
+   "ok": true,
+   "required": false,
+   "detail": "4 mesh node(s)"
+  }
+ ]
+}

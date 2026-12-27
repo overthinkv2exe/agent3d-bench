@@ -1,0 +1,134 @@
+# Compact five-door hatchback. Front faces -Y.
+# --- body surface: loft along Y. Station = (y, roof/top z, shoulder z, half width, bottom z, crown drop)
+_st = [(2.0,.53,.50,.66,.28,.03),(1.99,.575,.53,.73,.25,.045),(1.972,.605,.545,.77,.23,.06),(1.952,.64,.555,.792,.22,.085),(1.945,.70,.58,.80,.217,.12),(1.935,.84,.72,.812,.214,.12),(1.915,.95,.85,.822,.212,.10),(1.88,1.02,.92,.832,.208,.10),(1.80,1.11,.94,.845,.20,.10),(1.70,1.22,.945,.854,.192,.10),(1.60,1.328,.947,.859,.187,.10),(1.54,1.387,.948,.861,.184,.10),(1.48,1.417,.948,.863,.182,.10),(1.32,1.448,.945,.866,.18,.10),(1.10,1.475,.94,.868,.18,.10),(.80,1.494,.935,.868,.18,.10),(.50,1.50,.93,.868,.18,.10),(.30,1.496,.925,.868,.18,.10),(.05,1.475,.92,.868,.18,.10),(-.12,1.443,.915,.868,.18,.10),(-.22,1.405,.912,.868,.18,.10),(-.35,1.33,.908,.868,.18,.10),(-.55,1.205,.90,.868,.18,.095),(-.75,1.08,.89,.868,.18,.09),(-.93,.965,.877,.868,.18,.08),(-.97,.945,.872,.868,.18,.073),(-1.05,.93,.86,.868,.18,.07),(-1.25,.895,.83,.866,.18,.065),(-1.45,.855,.79,.858,.18,.065),(-1.65,.81,.745,.842,.18,.065),(-1.80,.765,.70,.815,.19,.065),(-1.88,.725,.665,.785,.20,.06),(-1.93,.675,.62,.745,.21,.055),(-1.97,.61,.56,.68,.235,.05),(-1.99,.56,.52,.60,.26,.04),(-2.0,.50,.47,.50,.30,.03)]
+
+def _sec(y,T,S,W,B,D,L,x,e) = (y, [(0,B),(.5*W,B),(.86*W,B),(.935*W,B+.03*L),(.965*W,B+.09*L),(.975*W,B+.2*L),(.98*W,B+.38*L),(.988*W,B+.56*L),(W,B+.70*L),(.988*W,B+.745*L),(.972*W,B+.86*L),(.956*W,B+.95*L),(x,S),(x+(e-x)*.33,S+(T-S-D)*.33),(x+(e-x)*.67,S+(T-S-D)*.67),(e,T-D),(.96*e,T-.849*D),(.9*e,T-.656*D),(.8*e,T-.41*D),(.6*e,T-.13*D),(.3*e,T-.008*D),(0,T),(-.3*e,T-.008*D),(-.6*e,T-.13*D),(-.8*e,T-.41*D),(-.9*e,T-.656*D),(-.96*e,T-.849*D),(-e,T-D),(-x-(e-x)*.67,S+(T-S-D)*.67),(-x-(e-x)*.33,S+(T-S-D)*.33),(-x,S),(-.956*W,B+.95*L),(-.972*W,B+.86*L),(-.988*W,B+.745*L),(-W,B+.70*L),(-.988*W,B+.56*L),(-.98*W,B+.38*L),(-.975*W,B+.2*L),(-.965*W,B+.09*L),(-.935*W,B+.03*L),(-.86*W,B),(-.5*W,B)])
+def _skin(o) = loft([_sec(-y*(1-o/2),T-o,S-o,W-o,B+o,D,S-B-2*o,.93*(W-o),.93*(W-o)-.33*(T-S)) for (y,T,S,W,B,D) in _st]) | rot(90,0,0)
+
+_full = _skin(0)
+_glass = _skin(.005)
+_core = _skin(.022)
+_deep = _skin(.028)
+_proud = _skin(-.007)
+
+# --- panel outlines
+_pdf = [(-.80,.27),(.195,.27),(.195,1.345),(.02,1.325),(-.15,1.285),(-.30,1.205),(-.72,.95),(-.80,.88)]
+_pdr = [(.205,.27),(1.10,.27),(1.10,.75),(1.16,.95),(1.05,1.335),(.80,1.352),(.50,1.358),(.205,1.346)] | cut2d(circle2d(.43, at=(1.25,.31), segs=64))
+_pwf = fillet2d([(-.625,.955,.008),(.165,.955,.02),(.165,1.305,.02),(.02,1.287,0),(-.15,1.245,0),(-.303,1.1537,0)], segs=3)
+_pwr = fillet2d([(.235,.955,.02),(1.108,.955,.02),(1.012,1.297,.02),(.803,1.3137,0),(.503,1.3197,0),(.235,1.31,.02)], segs=3)
+_pws = [(0,-.90),(.25,-.896),(.45,-.882),(.6,-.856),(.70,-.815),(.585,-.275),(.5,-.255),(.3,-.24),(0,-.234),(-.3,-.24),(-.5,-.255),(-.585,-.275),(-.70,-.815),(-.6,-.856),(-.45,-.882),(-.25,-.896)]
+_prw = [(0,1.05),(.4,1.043),(.58,1.02),(.655,.995),(.59,1.255),(.45,1.295),(.25,1.312),(0,1.315),(-.25,1.312),(-.45,1.295),(-.59,1.255),(-.655,.995),(-.58,1.02),(-.4,1.043)]
+_ptg = [(-.62,.655),(.62,.655),(.69,.95),(.635,1.27),(.5,1.33),(.25,1.352),(0,1.356),(-.25,1.352),(-.5,1.33),(-.635,1.27),(-.69,.95)]
+_pbn = [(0,-1.90),(.4,-1.885),(.56,-1.845),(.62,-1.78),(.70,-1.0),(.4,-.99),(0,-.985),(-.4,-.99),(-.70,-1.0),(-.62,-1.78),(-.56,-1.845),(-.4,-1.885)]
+_phr = [(.44,.59),(.60,.578),(.78,.60),(.84,.65),(.84,.70),(.62,.692),(.44,.64)]
+_phl = [(-.44,.59),(-.44,.64),(-.62,.692),(-.84,.70),(-.84,.65),(-.78,.60),(-.60,.578)]
+_ptr = [(.50,.80),(.66,.775),(.88,.76),(.88,.925),(.66,.90),(.50,.87)]
+_ptl = [(-.50,.80),(-.50,.87),(-.66,.90),(-.88,.925),(-.88,.76),(-.66,.775)]
+_pgu = [(-.41,.592),(.41,.592),(.41,.632),(-.41,.632)]
+_pgl = fillet2d([(-.50,.30),(.50,.30),(.42,.455),(-.42,.455)], r=.025, segs=4)
+_pdi = fillet2d([(-.52,.20),(.52,.20),(.45,.385),(-.45,.385)], r=.025, segs=4)
+_pbf = [(-2.1,.1),(-1.67,.1),(-1.67,.50),(-1.80,.55),(-2.1,.56)]
+_pbr = [(1.67,.1),(2.1,.1),(2.1,.628),(1.85,.628),(1.67,.57)]
+
+_g = .006
+def _side(p,s) = extrude2d(p, .4 if s>0 else -1.0, 1.0 if s>0 else -.4, plane="yz")
+def _sideg(p,s) = _side(p | offset2d(_g), s)
+def _fr(p,a,b) = extrude2d(p, a, b, plane="xz")
+def _frg(p,a,b) = extrude2d(p | offset2d(_g), a, b, plane="xz")
+
+# --- wheel arches
+_archb = union([extrude2d(circle2d(.375, at=(y,.31), segs=64), .57 if s>0 else -1.0, 1.0 if s>0 else -.57, plane="yz") for y in [-1.25,1.25] for s in [-1,1]])
+_archc = union([extrude2d(circle2d(.366, at=(y,.31), segs=64), .60 if s>0 else -1.0, 1.0 if s>0 else -.60, plane="yz") for y in [-1.25,1.25] for s in [-1,1]])
+
+_paint = (.09,.33,.60)
+_pock = union([_sideg(_pdf,1),_sideg(_pdf,-1),_sideg(_pdr,1),_sideg(_pdr,-1),extrude2d(_pws | offset2d(_g),.85,1.6),_frg(_ptg,1.42,2.1),extrude2d(_pbn | offset2d(_g),.6,1.2),_frg(_phr,-2.1,-1.72),_frg(_phl,-2.1,-1.72),_frg(_ptr,1.76,2.1),_frg(_ptl,1.76,2.1),_frg(_pgu,-2.1,-1.8),extrude2d(_pbf | offset2d(_g),-1,1,plane="yz"),extrude2d(_pbr | offset2d(_g),-1,1,plane="yz")]) | cut(_deep)
+
+body = _full | cut(_pock) | cut(_archb) | smooth(30) | mat("paint",color=_paint,metallic=.3,roughness=.35)
+body_core = _core | cut(_archc) | smooth(30) | mat("underbody_black",color=(.02,.02,.022),roughness=.8)
+
+def _panel(sk,tool) = sk | intersect(tool) | cut(_deep)
+def _pt(m) = m | smooth(30) | mat("paint",color=_paint,metallic=.3,roughness=.35)
+def _gl(m) = m | smooth(30) | mat("dark_glass",color=(.035,.05,.065),metallic=.1,roughness=.08)
+
+bonnet = _pt(_panel(_full, extrude2d(_pbn,.6,1.2)))
+tailgate = _pt(_panel(_full, _fr(_ptg,1.42,2.1)) | cut(_frg(_prw,1.3,2.2)) | cut(_frg(_ptr,1.5,2.2)) | cut(_frg(_ptl,1.5,2.2)))
+door_fl = _pt(_panel(_full,_side(_pdf,-1)) | cut(_sideg(_pwf,-1)))
+door_fr = _pt(_panel(_full,_side(_pdf,1)) | cut(_sideg(_pwf,1)))
+door_rl = _pt(_panel(_full,_side(_pdr,-1)) | cut(_sideg(_pwr,-1)))
+door_rr = _pt(_panel(_full,_side(_pdr,1)) | cut(_sideg(_pwr,1)))
+
+windshield = _gl(_panel(_glass,extrude2d(_pws,.85,1.6)))
+window_rear = _gl(_panel(_glass,_fr(_prw,1.42,2.1)))
+window_fl = _gl(_panel(_glass,_side(_pwf,-1)))
+window_fr = _gl(_panel(_glass,_side(_pwf,1)))
+window_rl = _gl(_panel(_glass,_side(_pwr,-1)))
+window_rr = _gl(_panel(_glass,_side(_pwr,1)))
+
+# --- bumpers, grilles, lamps
+bumper_front = _pt(_panel(_full, extrude2d(_pbf,-1,1,plane="yz")) | cut(_frg(_pgl,-2.2,-1.75)) | cut(_archb))
+bumper_rear = _pt(_panel(_full, extrude2d(_pbr,-1,1,plane="yz")) | cut(_frg(_pdi,1.80,2.2)) | cut(_archb))
+def _bk(m) = m | smooth(30) | mat("black_trim",color=(.045,.047,.05),roughness=.6)
+_core8 = _skin(.012)
+grille_upper = _bk(_panel(_core8,_fr(_pgu,-2.1,-1.8)))
+grille_lower = _bk(add(_panel(_core8,_fr(_pgl,-2.1,-1.75)), _panel(_full, union([_fr([(-.47,z),(.47,z),(.47,z+.014),(-.47,z+.014)],-2.1,-1.75) for z in [.335,.37,.405]]) | intersect(_fr(_pgl,-2.1,-1.75)))))
+diffuser_rear = _bk(_panel(_glass,_fr(_pdi,1.80,2.1)))
+
+def _hl(m) = m | smooth(30) | mat("headlight_lens",color=(.62,.67,.72),metallic=.3,roughness=.12)
+def _led(m) = m | mat("headlight_lamp",color=(1,1,.96),roughness=.1,emissive=(.5,.5,.47))
+headlight_r = _hl(_panel(_glass,_fr(_phr,-2.1,-1.72)))
+headlight_l = _hl(_panel(_glass,_fr(_phl,-2.1,-1.72)))
+headlight_r_lamp = _led(_panel(_full,_fr(circle2d(.034,at=(.665,.636),segs=32),-2.1,-1.72)))
+headlight_l_lamp = _led(_panel(_full,_fr(circle2d(.034,at=(-.665,.636),segs=32),-2.1,-1.72)))
+def _tl(m) = m | smooth(30) | mat("taillight_red",color=(.42,.008,.012),roughness=.15,emissive=(.08,0,0))
+taillight_r = _tl(_panel(_full,_fr(_ptr,1.76,2.1)))
+taillight_l = _tl(_panel(_full,_fr(_ptl,1.76,2.1)))
+plate_rear = _panel(_proud,_fr([(-.26,.675),(.26,.675),(.26,.785),(-.26,.785)],1.7,2.1)) | mat("plate",color=(.85,.85,.82),roughness=.5)
+
+# --- wheel-arch cladding
+def _arch(y,s) = _bk(_panel(_proud, extrude2d(circle2d(.408,at=(y,.31),segs=64), .72 if s>0 else -1.0, 1.0 if s>0 else -.72, plane="yz")) | cut(extrude2d(circle2d(.368,at=(y,.31),segs=64),-1.1,1.1,plane="yz")))
+def _sill(s) = _bk(_panel(_proud, extrude2d([(-.85,.1),(.85,.1),(.85,.25),(-.85,.25)], .72 if s>0 else -1.0, 1.0 if s>0 else -.72, plane="yz")))
+sill_l = _sill(-1)
+sill_r = _sill(1)
+arch_fl = _arch(-1.25,-1)
+arch_fr = _arch(-1.25,1)
+arch_rl = _arch(1.25,-1)
+arch_rr = _arch(1.25,1)
+
+# --- handles
+_hbar = box(.036,.17,.028) | bevel(all,.007,segs=2) | align(x,center,0) | align(y,center,0) | align(z,center,0)
+def _hd(yy,s) = _hbar | move(s*.853,yy,.805) | mat("satin_metal",color=(.70,.71,.73),metallic=.8,roughness=.3)
+handle_fl = _hd(.075,-1)
+handle_fr = _hd(.075,1)
+handle_rl = _hd(.97,-1)
+handle_rr = _hd(.97,1)
+
+# --- mirrors
+_mh = sphere(1,segs=40) | scale(.12,.095,.085) | intersect(box(1,1,1) | align(z,center,0) | align(y,max,.03))
+_mg = sphere(1,segs=40) | scale(.103,.095,.070) | intersect(box(1,.02,1) | align(y,max,.034))
+def _mir(s) = add(_mh | move(s*.93,-.60,1.0), extrude2d([(.76,.90),(.84,.90),(.93,.955),(.93,.99),(.86,.975),(.76,.945)] if s>0 else [(-.76,.90),(-.76,.945),(-.86,.975),(-.93,.99),(-.93,.955),(-.84,.90)],-.645,-.585,plane="xz"))
+mirror_l = _pt(_mir(-1))
+mirror_r = _pt(_mir(1))
+mirror_l_glass = _mg | move(-.93,-.60,1.0) | mat("mirror_glass",color=(.55,.6,.65),metallic=.9,roughness=.08)
+mirror_r_glass = _mg | move(.93,-.60,1.0) | mat("mirror_glass",color=(.55,.6,.65),metallic=.9,roughness=.08)
+
+# --- wheels (local axis z, outer face +z)
+def _bore(m,r) = m | cut(cyl(r,1,segs=64) | align(z,center,0))
+_tyre = revolve([(0,-.085),(.212,-.085),(.25,-.095),(.288,-.092),(.304,-.08),(.31,-.062),(.31,-.032),(.303,-.03),(.303,-.024),(.31,-.022),(.31,.022),(.303,.024),(.303,.03),(.31,.032),(.31,.062),(.304,.08),(.288,.092),(.25,.095),(.212,.085),(0,.085)],segs=64) | cut(cyl(.212,1,segs=64) | align(z,center,0)) | smooth(35) | mat("tyre_rubber",color=(.025,.025,.027),roughness=.9)
+_barrel = _bore(revolve([(0,-.08),(.216,-.08),(.216,.09),(.2205,.092),(.2205,.097),(.206,.097),(0,.097)],segs=64),.197)
+_spk = union([extrude2d([(.03,w*.004),(.205,w*.022),(.205,w*.046),(.03,w*.03)] if w>0 else [(.03,.03*w),(.205,.046*w),(.205,.022*w),(.03,.004*w)],.045,.078) | rot(0,0,i*72+90) for i in range(5) for w in [-1,1]])
+_hub = revolve([(0,.03),(.058,.03),(.058,.076),(.045,.084),(0,.084)],segs=40)
+_rim = add(add(_barrel,_spk),_hub) | smooth(35) | mat("alloy",color=(.74,.75,.77),metallic=.6,roughness=.3)
+_brake = revolve([(0,-.175),(.05,-.175),(.05,-.03),(.15,-.03),(.15,-.01),(.05,-.01),(.05,.04),(0,.04)],segs=48) | smooth(35) | mat("brake_steel",color=(.16,.16,.17),metallic=.6,roughness=.5)
+def _wh(m,s,y) = m | rot(0,s*90,0) | move(s*.75,y,.31)
+wheel_fl_tyre = _wh(_tyre,-1,-1.25)
+wheel_fr_tyre = _wh(_tyre,1,-1.25)
+wheel_rl_tyre = _wh(_tyre,-1,1.25)
+wheel_rr_tyre = _wh(_tyre,1,1.25)
+wheel_fl_rim = _wh(_rim,-1,-1.25)
+wheel_fr_rim = _wh(_rim,1,-1.25)
+wheel_rl_rim = _wh(_rim,-1,1.25)
+wheel_rr_rim = _wh(_rim,1,1.25)
+wheel_fl_brake = _wh(_brake,-1,-1.25)
+wheel_fr_brake = _wh(_brake,1,-1.25)
+wheel_rl_brake = _wh(_brake,-1,1.25)
+wheel_rr_brake = _wh(_brake,1,1.25)

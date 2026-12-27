@@ -1,0 +1,81 @@
+{
+ "run_id": "T5_compact_car__blender",
+ "task": "T5_compact_car",
+ "engine": "blender",
+ "engine_version": "4.5.10 LTS (6dc0b208d1b5)",
+ "model_requested": "claude-opus-5-6",
+ "effort": "high",
+ "cli_version": "2.1.358",
+ "start": "2026-12-26T00:45:59+01:00",
+ "end": "2026-12-26T00:50:09+01:00",
+ "agent_wall_s": 249.6,
+ "timed_out": false,
+ "exit_code": 0,
+ "has_glb": true,
+ "builds": 3,
+ "builds_failed": 0,
+ "previews": 3,
+ "docs_calls": 0,
+ "engine_wall_ms_total": 24504.6,
+ "engine_wall_ms_last_ok": 9128.7,
+ "preview_wall_ms_total": 11367.2,
+ "manual_intervention_s": 0,
+ "status": "completed",
+ "api_responses": 6,
+ "models_seen": [
+  "claude-opus-5-6"
+ ],
+ "tokens": {
+  "output": 25013,
+  "thinking_of_output": 12516,
+  "input_uncached": 12,
+  "cache_write_5m": 0,
+  "cache_write_1h": 38823,
+  "cache_write_unsplit": 0,
+  "cache_read": 157025
+ },
+ "est_api_list_usd": 0.8423,
+ "crosscheck": {
+  "modelUsage_output": 25013,
+  "matches": true,
+  "cli_reported_usd": 0.8422970000000001,
+  "modelUsage_models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "tool_calls": {
+  "Write": 1,
+  "Bash": 6,
+  "Read": 3,
+  "Edit": 6
+ },
+ "tool_errors": 1,
+ "permission_denials": 1,
+ "api_retries": 0,
+ "num_turns": 17,
+ "api_duration_ms": 211660,
+ "unparsed_lines": 0,
+ "load": {
+  "cpu_pct_before": 49.7,
+  "cpu_pct_mean": 40.9,
+  "cpu_pct_max": 86.4,
+  "ram_used_gb_mean": 31.0
+ },
+ "prompt_sha256": "32bb8ca08c45491a9c7965275eccdd2b9c334c34bd7a69c111e46975c5257b04",
+ "harness_config_sha256": "0a082edfd117e732aa1e33828b055544a5c0d174122c572740eea01325ae93d5",
+ "validation": {
+  "task": "T5_compact_car",
+  "pass": true,
+  "score": 1.0,
+  "required_passed": "13/13",
+  "reoriented_zero_area_triangles": 0,
+  "triangles": 228468,
+  "mesh_nodes": 93,
+  "textures": 0,
+  "closed_meshes": "93/93",
+  "failed_checks": [],
+  "pass_tolerant": true,
+  "score_tolerant": 1.0,
+  "note": "revalidated under Amendment 2; first verdict was a validator MemoryError"
+ }
+}

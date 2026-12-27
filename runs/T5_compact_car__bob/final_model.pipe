@@ -1,0 +1,176 @@
+# Compact five-door hatchback. Front -Y, Z up.
+# ---------- parametric envelope (d = inset below the painted surface) ----------
+_N = 160
+_ph = [2*pi*(i+0.5)/_N for i in range(_N)]
+def _k(p, n) = (abs(cos(p))**n + abs(sin(p))**n)**(-1/n)
+_U = [(cos(p)*_k(p,5.0), sin(p)*_k(p,5.0)) for p in _ph]
+_V = [(cos(p)*_k(p,5.5), sin(p)*_k(p,5.5)) for p in _ph]
+_zb = 0.17
+def _zt(y) = 0.90 - 0.22*(max(0, -0.6-y)/1.4)**1.6 + 0.04*max(0, y+0.6)/2.6
+def _uu(t) = (t-0.55)/0.55 if t < 0.55 else (t-0.55)/0.45
+def _LW(t) = 0.875 - (0.045 if t < 0.55 else 0.05)*_uu(t)**2 - 0.012*exp(-((t-0.28)/0.09)**2)
+def _LF(t) = 2.0 - (0.09 if t < 0.55 else 0.13)*_uu(t)**2
+def _LR(t) = 2.0 - (0.09 if t < 0.55 else 0.10)*_uu(t)**2
+def _yl(y, t, d) = y*((_LF(t) if y < 0 else _LR(t)) - d)
+def _lring(t, d) = [(x*(_LW(t)-d), _yl(y,t,d), _zb+d + t*(_zt(_yl(y,t,d))-2*d-_zb)) for x, y in _U]
+def _lbot(d) = [(0.965*x*(_LW(0)-d), 0.98*_yl(y,0,d), _zb+d) for x, y in _U]
+def _ltop(m, d) = [(m*x*(_LW(1)-d), m*_yl(y,1,d), _zt(m*_yl(y,1,d))-d+0.07*(1-m**4)**0.6) for x, y in _U]
+_ts = [0.04,0.1,0.15,0.19,0.23,0.27,0.31,0.35,0.4,0.45,0.5,0.55,0.62,0.7,0.78,0.86,0.93,1.0]
+_ms = [1-(i/18)**1.7 for i in range(1,18)]
+def _lower(d) = loft([_lbot(d)] + [_lring(t,d) for t in _ts] + [_ltop(m,d) for m in _ms] + [[(0,0,_zt(0)-d+0.07)]])
+
+def _CW(t) = 0.815 - 0.215*t + 0.03*t*(1-t)
+def _CF(t) = 1.76 - 0.90*t + 0.10*t*(1-t)
+def _CR(t) = 1.36 - 0.36*t + 0.10*t*(1-t)
+def _cy(y, t, d) = y*((_CF(t) if y < 0 else _CR(t)) - d)
+def _cring(t, d) = [(x*(_CW(t)-d), 0.6+_cy(y,t,d), 0.80 + t*(0.61-d)) for x, y in _V]
+def _ctop(m, d) = [(m*x*(_CW(1)-d), 0.6+m*_cy(y,1,d), 1.41-d+0.09*(1-m**5)) for x, y in _V]
+def _cabin(d) = loft([_cring(i/12,d) for i in range(13)] + [_ctop(m,d) for m in _ms] + [[(0,0.6,1.5-d)]])
+def _solid(d) = _lower(d) + _cabin(d)
+
+_full = _solid(0)
+_in = _solid(0.025)
+_in2 = _solid(0.031)
+_skin = _full - _in2
+_glass_skin = _solid(0.005) - _in2
+_deep_skin = _solid(0.017) - _in2
+_proud = _solid(-0.004) - _in2
+
+# ---------- projection prisms ----------
+def _px(p, s, a=0.45) = (extrude2d(p, a, 1.2) if s > 0 else extrude2d(p, -1.2, -a)) | rot(90,0,90)
+def _pf(p, a=1.55, b=2.2) = extrude2d(p, a, b) | rot(90,0,0)
+def _pr(p, a=1.55, b=2.2) = extrude2d(p, -b, -a) | rot(90,0,0)
+def _mx(p) = [(-x, y) for x, y in p]
+_G = 0.008
+
+_dF = [(-0.74,0.268),(0.34,0.268),(0.34,1.392),(-0.03,1.392),(-0.40,1.19),(-0.72,0.95),(-0.765,0.86)] | fillet2d(0.025)
+_dR = [(0.349,0.268),(0.80,0.268),(0.825,0.42),(0.88,0.54),(0.97,0.65),(1.09,0.725),(1.23,0.80),(1.33,0.955),(1.17,1.392),(0.349,1.392)] | fillet2d(0.025)
+_wF = [(-0.59,0.975),(0.302,0.975),(0.302,1.358),(-0.01,1.358),(-0.34,1.175)] | fillet2d(0.025)
+_wR = [(0.386,0.975),(1.255,0.975),(1.12,1.358),(0.386,1.358)] | fillet2d(0.035)
+_ws = [(-0.665,0.975),(0.665,0.975),(0.545,1.392),(-0.545,1.392)] | fillet2d(0.04)
+_rw = [(-0.60,1.02),(0.60,1.02),(0.50,1.355),(-0.50,1.355)] | fillet2d(0.05)
+_tg = [(-0.64,0.59),(0.64,0.59),(0.64,0.69),(0.47,0.70),(0.47,0.885),(0.66,0.965),(0.555,1.388),(-0.555,1.388),(-0.66,0.965),(-0.47,0.885),(-0.47,0.70),(-0.64,0.69)] | fillet2d(0.02)
+_hl = [(0.40,0.588),(0.95,0.605),(0.95,0.765),(0.72,0.715),(0.37,0.655)] | fillet2d(0.015)
+_tl = [(0.48,0.71),(0.95,0.70),(0.95,0.90),(0.48,0.875)] | fillet2d(0.02)
+_gu = [(-0.35,0.592),(0.35,0.592),(0.33,0.648),(-0.33,0.648)] | fillet2d(0.012)
+_gl = [(-0.56,0.255),(0.56,0.255),(0.47,0.415),(-0.47,0.415)] | fillet2d(0.025)
+_fog = [(0.60,0.30),(0.70,0.31),(0.70,0.41),(0.63,0.395)] | fillet2d(0.015)
+def _b2(x0,x1,z0,z1) = [(x0,z0),(x1,z0),(x1,z1),(x0,z1)]
+_bf = _b2(-1,1,0.232,0.575)
+_lip = _b2(-1,1,0.10,0.226)
+_sill = _b2(-1.0,1.0,0.10,0.260)
+
+_axles = [(sx*0.96, sy*1.25, 0.31) for sx in (-1,1) for sy in (-1,1)]
+_well = cyl(0.37, 0.80, axis=x, segs=72, at=_axles)
+_archcut = cyl(0.408, 0.80, axis=x, segs=72, at=_axles)
+_archin = cyl(0.402, 0.80, axis=x, segs=72, at=_axles)
+
+# ---------- pockets for every inset panel ----------
+def _o(p) = p | offset2d(_G)
+_sidecut = _px(_o(_dF),1)+_px(_o(_dR),1)+_px(_o(_dF),-1)+_px(_o(_dR),-1)+_px(_sill,1)+_px(_sill,-1)
+_frontcut = _pf(_b2(-1,1,0.10,0.582),1.50)+_pf(_o(_hl))+_pf(_o(_mx(_hl)))+_pf(_o(_gu))+_pf(_o(_ws),0.0,1.15)
+_rearcut = _pr(_b2(-1,1,0.10,0.582),1.50)+_pr(_o(_tg),1.40)+_pr(_o(_tl),1.60)+_pr(_o(_mx(_tl)),1.60)
+
+_paint = 0.28
+def _pmat(p) = p | smooth(angle=38) | mat("car_paint", color=(0.10,0.42,0.70), metallic=0.2, roughness=0.28, clearcoat=1)
+def _trim(p) = p | smooth(angle=38) | mat("black_trim_plastic", color=(0.07,0.075,0.08), metallic=0, roughness=0.6)
+def _dark(p) = p | smooth(angle=38) | mat("underbody_plastic", color=(0.025,0.025,0.028), metallic=0, roughness=0.8)
+def _gls(p) = p | smooth(angle=38) | mat("dark_window", color=(0.03,0.045,0.06), metallic=0.1, roughness=0.06)
+def _chr(p) = p | smooth(angle=38) | mat("satin_chrome", color=(0.80,0.81,0.83), metallic=0.9, roughness=0.22)
+
+_bon = [(0.71,-0.60),(0.715,-1.0),(0.69,-1.45),(0.62,-1.68),(0.42,-1.775),(0.2,-1.80),(-0.2,-1.80),(-0.42,-1.775),(-0.62,-1.68),(-0.69,-1.45),(-0.715,-1.0),(-0.71,-0.60)] | fillet2d(0.06)
+_bongap = extrude2d(_bon, 0.665, 0.955) - extrude2d(_bon | offset2d(-0.008), 0.60, 1.0)
+body = _pmat(_skin - _sidecut - _frontcut - _rearcut - _archcut - _bongap)
+body_core = _dark(_in - _well)
+arch_trim = _trim((_proud * _archin) - _well - box(3,5,0.1,at=(0,0,0.124)))
+sill_l = _trim((_skin * _px(_sill,-1)) - _archcut)
+sill_r = _trim((_skin * _px(_sill,1)) - _archcut)
+
+# ---------- glazing ----------
+windshield = _gls(_glass_skin * _pf(_ws,0.0,1.15))
+window_rear = _gls(_glass_skin * _pr(_rw,1.40))
+window_fl = _gls(_glass_skin * _px(_wF,-1))
+window_fr = _gls(_glass_skin * _px(_wF,1))
+window_rl = _gls(_glass_skin * _px(_wR,-1))
+window_rr = _gls(_glass_skin * _px(_wR,1))
+
+# ---------- doors and tailgate ----------
+def _w(p) = p | offset2d(0.002)
+door_fl = _pmat((_skin * _px(_dF,-1)) - _px(_w(_wF),-1))
+door_fr = _pmat((_skin * _px(_dF,1)) - _px(_w(_wF),1))
+door_rl = _pmat((_skin * _px(_dR,-1)) - _px(_w(_wR),-1))
+door_rr = _pmat((_skin * _px(_dR,1)) - _px(_w(_wR),1))
+tailgate = _pmat((_skin * _pr(_tg,1.40)) - _pr(_w(_rw),1.40))
+
+_hskin = _solid(-0.022) - _solid(0.012)
+_grip = _solid(-0.011)
+def _hp(y) = slot2d(0.19,0.032,at=(y,0.805))
+def _hg(y) = slot2d(0.12,0.05,at=(y,0.805))
+def _handle(y,s) = _chr((_hskin * _px(_hp(y),s)) - ((_grip * _px(_b2(y-0.06,y+0.06,0.77,0.803),s))))
+handle_fl = _handle(0.20,-1)
+handle_fr = _handle(0.20,1)
+handle_rl = _handle(1.05,-1)
+handle_rr = _handle(1.05,1)
+
+# ---------- front end ----------
+bumper_front = _pmat((_skin * _pf(_bf,1.508)) - _archcut - _pf(_w(_gl)) - _pf(_w(_fog)) - _pf(_w(_mx(_fog))))
+bumper_front_lip = _trim((_skin * _pf(_lip,1.508)) - _archcut)
+grille_lower = _dark(_deep_skin * _pf(_gl))
+_slats = _pf(_b2(-0.6,0.6,0.290,0.302))+_pf(_b2(-0.6,0.6,0.328,0.340))+_pf(_b2(-0.6,0.6,0.366,0.378))
+grille_slats = _trim(_glass_skin * _slats * _pf(_gl))
+grille_upper = _dark(_deep_skin * _pf(_gu))
+grille_bar = _chr(_skin * _pf(_b2(-0.36,0.36,0.614,0.626)) * _pf(_gu))
+fog_l = _dark(_deep_skin * _pf(_mx(_fog)))
+fog_r = _dark(_deep_skin * _pf(_fog))
+def _lens(p) = p | smooth(angle=38) | mat("headlight_lens", color=(0.80,0.86,0.91), metallic=0.2, roughness=0.08)
+headlight_r = _lens(_skin * _pf(_hl,1.60))
+headlight_l = _lens(_skin * _pf(_mx(_hl),1.60))
+def _proj(s) = _dark(_proud * (_pf([circle2d(0.040,at=(s*0.52,0.632)),circle2d(0.030,at=(s*0.52,0.632))]) + _pf([circle2d(0.040,at=(s*0.635,0.645)),circle2d(0.030,at=(s*0.635,0.645))])))
+headlight_l_rings = _proj(-1)
+headlight_r_rings = _proj(1)
+
+# ---------- rear end ----------
+bumper_rear = _pmat((_skin * _pr(_b2(-1,1,0.302,0.575),1.508)) - _archcut)
+bumper_rear_diffuser = _trim((_skin * _pr(_b2(-1,1,0.10,0.296),1.508)) - _archcut)
+def _red(p) = p | smooth(angle=38) | mat("taillight_red", color=(0.62,0.02,0.03), metallic=0, roughness=0.12)
+taillight_r = _red(_skin * _pr(_tl,1.61))
+taillight_l = _red(_skin * _pr(_mx(_tl),1.61))
+_rs = _pr(_b2(0.52,0.80,0.775,0.80),1.70)
+_ls = _pr(_b2(-0.80,-0.52,0.775,0.80),1.70)
+taillight_r_strip = _lens(_proud * _rs)
+taillight_l_strip = _lens(_proud * _ls)
+plate_rear = (_proud * _pr(rect2d(0.46,0.10,at=(0,0.75),r=0.01))) | smooth(angle=38) | mat("blank_plate", color=(0.85,0.85,0.82), metallic=0, roughness=0.5)
+spoiler = _pmat(_px([(1.32,1.45),(1.45,1.462),(1.655,1.440),(1.662,1.424),(1.50,1.385)],1,-0.8) * extrude2d(rect2d(1.08,0.66,at=(0,1.33),r=0.09), 1.2, 1.6))
+
+# ---------- mirrors ----------
+def _mir(s) = _pmat(((box(0.20,0.20,0.135) | bevel(all,0.055,segs=7)) - box(0.4,0.2,0.4,at=(0,0.14,0)) | move(s*0.885,-0.48,1.035)) + tube([(s*0.735,-0.50,0.955),(s*0.79,-0.50,0.972),(s*0.86,-0.50,1.01)],r=0.028))
+mirror_l = _mir(-1)
+mirror_r = _mir(1)
+_mg = extrude2d(rect2d(0.165,0.10,r=0.035),0,0.02) | rot(90,0,0)
+mirror_l_glass = _gls(_mg | move(-0.885,-0.437,1.035))
+mirror_r_glass = _gls(_mg | move(0.885,-0.437,1.035))
+
+# ---------- wheels (built about z, outer face +z) ----------
+_tyre = revolve([(0.212,-0.085),(0.225,-0.097),(0.262,-0.102),(0.292,-0.096),(0.305,-0.082),(0.31,-0.062),(0.31,-0.034),(0.302,-0.032),(0.302,-0.024),(0.31,-0.022),(0.31,0.022),(0.302,0.024),(0.302,0.032),(0.31,0.034),(0.31,0.062),(0.305,0.082),(0.292,0.096),(0.262,0.102),(0.225,0.097),(0.212,0.085),(0.212,-0.085)],segs=72)
+_barrel = revolve([(0.196,-0.085),(0.216,-0.085),(0.216,0.090),(0.210,0.096),(0.202,0.094),(0.196,0.080),(0.196,-0.085)],segs=72)
+_sp1 = extrude2d([(0.03,0.004),(0.205,0.014),(0.205,0.044),(0.03,0.030)], 0.050,0.080)
+_sp2 = extrude2d([(0.03,-0.030),(0.205,-0.044),(0.205,-0.014),(0.03,-0.004)], 0.050,0.080)
+_hub = cyl(0.056,0.040,segs=48,at=(0,0,0.064)) + cyl(0.045,0.24,segs=32,at=(0,0,-0.07))
+_rim = _barrel + ((_sp1 + _sp2) | radial(5)) + _hub
+_disc = pipe(0.150,0.035,0.022,segs=48) | move(0,0,-0.005)
+def _pl(p, s, y) = p | rot(0,s*90,0) | move(s*0.738,y,0.31)
+def _T(s,y) = _pl(_tyre,s,y) | smooth(angle=38) | mat("tyre_rubber", color=(0.035,0.035,0.038), metallic=0, roughness=0.85)
+def _R(s,y) = _pl(_rim,s,y) | smooth(angle=38) | mat("alloy_rim", color=(0.74,0.75,0.77), metallic=0.7, roughness=0.3)
+def _D(s,y) = _pl(_disc,s,y) | smooth(angle=38) | mat("brake_steel", color=(0.30,0.30,0.31), metallic=0.8, roughness=0.45)
+wheel_fl_tyre = _T(-1,-1.25)
+wheel_fl_rim = _R(-1,-1.25)
+wheel_fl_disc = _D(-1,-1.25)
+wheel_fr_tyre = _T(1,-1.25)
+wheel_fr_rim = _R(1,-1.25)
+wheel_fr_disc = _D(1,-1.25)
+wheel_rl_tyre = _T(-1,1.25)
+wheel_rl_rim = _R(-1,1.25)
+wheel_rl_disc = _D(-1,1.25)
+wheel_rr_tyre = _T(1,1.25)
+wheel_rr_rim = _R(1,1.25)
+wheel_rr_disc = _D(1,1.25)

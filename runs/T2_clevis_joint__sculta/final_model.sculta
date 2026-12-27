@@ -1,0 +1,21 @@
+units("m")
+_n = 96
+_zp = 1.5
+def _circ(cx, cy, r, n=96) = [(cx + r*cos(2*pi*i/n), cy + r*sin(2*pi*i/n)) for i in range(n)]
+
+# base: drilled plate + two lugs, each a single tangent-continuous profile
+_plate = extrude2d([(-2,-1),(2,-1),(2,1),(-2,1)], 0, 0.3, holes=[_circ(x,y,0.15,64) for (x,y) in [(-1.7,-0.7),(1.7,-0.7),(1.7,0.7),(-1.7,0.7)]])
+_lugp = [(-0.5,0.15),(0.5,0.15)] + [(0.5*cos(pi*i/64), _zp + 0.5*sin(pi*i/64)) for i in range(65)]
+_lug_b = extrude2d(_lugp, 0.35, 0.65, holes=[_circ(0,_zp,0.26)], plane="xz")
+_lug_f = extrude2d(_lugp, -0.65, -0.35, holes=[_circ(0,_zp,0.26)], plane="xz")
+base = union([_plate, _lug_b, _lug_f]) | mat("painted_steel", color=(0.16,0.27,0.40), metallic=0.3, roughness=0.5)
+
+# arm: eye arc runs from the bar's top edge round the back to its bottom edge
+_a0 = asin(0.2/0.45)
+_armp = [(3,1.3),(3,1.7)] + [(0.45*cos(_a0 + (2*pi-2*_a0)*i/80), _zp + 0.45*sin(_a0 + (2*pi-2*_a0)*i/80)) for i in range(81)]
+arm = extrude2d(_armp, -0.3, 0.3, holes=[_circ(0,_zp,0.26), _circ(2.7,_zp,0.15,64)], plane="xz") | mat("safety_orange", color=(0.85,0.36,0.08), metallic=0.1, roughness=0.45)
+
+# pin: turned profile, axis rotated so local +z becomes -Y (head at front)
+pin = revolve([(0,-0.9),(0.25,-0.9),(0.25,0.8),(0.4,0.8),(0.4,0.95),(0,0.95)], segs=96) | rot(90,0,0) | move(0,0,_zp) | mat("polished_steel", color=(0.78,0.79,0.81), metallic=0.9, roughness=0.25)
+
+clip = extrude2d(_circ(0,_zp,0.38), 0.70, 0.80, holes=[_circ(0,_zp,0.26)], plane="xz") | mat("brass", color=(0.83,0.62,0.22), metallic=0.85, roughness=0.3)

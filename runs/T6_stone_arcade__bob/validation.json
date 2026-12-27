@@ -1,0 +1,139 @@
+{
+ "task": "T6_stone_arcade",
+ "pass": true,
+ "score": 1.0,
+ "required_passed": "19/19",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 52638,
+ "mesh_nodes": 45,
+ "textures": 0,
+ "closed_meshes": "45/45",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "45 mesh nodes"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "13 found"
+  },
+  {
+   "id": "all_meshes_closed",
+   "ok": true,
+   "required": false,
+   "detail": "45/45 closed; open: []"
+  },
+  {
+   "id": "materials_ge_2",
+   "ok": true,
+   "required": true,
+   "detail": "5 distinct base colours"
+  },
+  {
+   "id": "nothing_floats",
+   "ok": true,
+   "required": true,
+   "detail": "1 disconnected group(s) from 71 pieces at gap tolerance 0.01"
+  },
+  {
+   "id": "overall_z",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.03"
+  },
+  {
+   "id": "plinth_size",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.03"
+  },
+  {
+   "id": "column_1",
+   "ok": true,
+   "required": true,
+   "detail": "[[-3.36, -0.36, 0.4], [-2.64, 0.36, 2.5]]"
+  },
+  {
+   "id": "column_2",
+   "ok": true,
+   "required": true,
+   "detail": "[[-1.36, -0.36, 0.4], [-0.64, 0.36, 2.5]]"
+  },
+  {
+   "id": "column_3",
+   "ok": true,
+   "required": true,
+   "detail": "[[0.64, -0.36, 0.4], [1.36, 0.36, 2.5]]"
+  },
+  {
+   "id": "column_4",
+   "ok": true,
+   "required": true,
+   "detail": "[[2.64, -0.36, 0.4], [3.36, 0.36, 2.5]]"
+  },
+  {
+   "id": "arch_1_voussoirs",
+   "ok": true,
+   "required": true,
+   "detail": "12 separate stones"
+  },
+  {
+   "id": "bay_1_open",
+   "ok": true,
+   "required": true,
+   "detail": "0 hits"
+  },
+  {
+   "id": "bay_1_open_under_crown",
+   "ok": true,
+   "required": true,
+   "detail": "0 hits"
+  },
+  {
+   "id": "arch_2_voussoirs",
+   "ok": true,
+   "required": true,
+   "detail": "12 separate stones"
+  },
+  {
+   "id": "bay_2_open",
+   "ok": true,
+   "required": true,
+   "detail": "0 hits"
+  },
+  {
+   "id": "bay_2_open_under_crown",
+   "ok": true,
+   "required": true,
+   "detail": "0 hits"
+  },
+  {
+   "id": "arch_3_voussoirs",
+   "ok": true,
+   "required": true,
+   "detail": "12 separate stones"
+  },
+  {
+   "id": "bay_3_open",
+   "ok": true,
+   "required": true,
+   "detail": "0 hits"
+  },
+  {
+   "id": "bay_3_open_under_crown",
+   "ok": true,
+   "required": true,
+   "detail": "0 hits"
+  },
+  {
+   "id": "cornice_projects",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  }
+ ]
+}

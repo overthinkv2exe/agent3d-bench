@@ -1,0 +1,37 @@
+{
+ "T1_flange_plate": {
+  "A": "blender",
+  "B": "sculta",
+  "C": "bob"
+ },
+ "T2_clevis_joint": {
+  "A": "sculta",
+  "B": "bob",
+  "C": "blender"
+ },
+ "T3_jug": {
+  "A": "sculta",
+  "B": "blender",
+  "C": "bob"
+ },
+ "T4_retro_radio": {
+  "A": "bob",
+  "B": "sculta",
+  "C": "blender"
+ },
+ "T5_compact_car": {
+  "A": "sculta",
+  "B": "blender",
+  "C": "bob"
+ },
+ "T6_stone_arcade": {
+  "A": "bob",
+  "B": "blender",
+  "C": "sculta"
+ },
+ "T7_fox_sculpture": {
+  "A": "bob",
+  "B": "sculta",
+  "C": "blender"
+ }
+}

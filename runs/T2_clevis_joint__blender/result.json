@@ -1,0 +1,79 @@
+{
+ "run_id": "T2_clevis_joint__blender",
+ "task": "T2_clevis_joint",
+ "engine": "blender",
+ "engine_version": "4.5.10 LTS (6dc0b208d1b5)",
+ "model_requested": "claude-opus-5-6",
+ "effort": "high",
+ "cli_version": "2.1.358",
+ "start": "2026-12-26T00:24:50+01:00",
+ "end": "2026-12-26T00:25:28+01:00",
+ "agent_wall_s": 38.3,
+ "timed_out": false,
+ "exit_code": 0,
+ "has_glb": true,
+ "builds": 1,
+ "builds_failed": 0,
+ "previews": 1,
+ "docs_calls": 0,
+ "engine_wall_ms_total": 2200.7,
+ "engine_wall_ms_last_ok": 2200.7,
+ "preview_wall_ms_total": 3235.7,
+ "manual_intervention_s": 0,
+ "status": "completed",
+ "api_responses": 3,
+ "models_seen": [
+  "claude-opus-5-6"
+ ],
+ "tokens": {
+  "output": 3824,
+  "thinking_of_output": 1354,
+  "input_uncached": 6,
+  "cache_write_5m": 0,
+  "cache_write_1h": 7557,
+  "cache_write_unsplit": 0,
+  "cache_read": 23487
+ },
+ "est_api_list_usd": 0.14166,
+ "crosscheck": {
+  "modelUsage_output": 3824,
+  "matches": true,
+  "cli_reported_usd": 0.1416574,
+  "modelUsage_models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "tool_calls": {
+  "Write": 1,
+  "Bash": 1,
+  "Read": 1
+ },
+ "tool_errors": 0,
+ "permission_denials": 0,
+ "api_retries": 0,
+ "num_turns": 4,
+ "api_duration_ms": 31189,
+ "unparsed_lines": 0,
+ "load": {
+  "cpu_pct_before": 40.3,
+  "cpu_pct_mean": 37.5,
+  "cpu_pct_max": 50.7,
+  "ram_used_gb_mean": 34.7
+ },
+ "prompt_sha256": "e9222538ed5c9ef516f39ee3740a64bf4d46bf7a5a77f2cc3938951a7e0dcdba",
+ "harness_config_sha256": "0a082edfd117e732aa1e33828b055544a5c0d174122c572740eea01325ae93d5",
+ "validation": {
+  "task": "T2_clevis_joint",
+  "pass": true,
+  "score": 1.0,
+  "required_passed": "24/24",
+  "reoriented_zero_area_triangles": 0,
+  "triangles": 4760,
+  "mesh_nodes": 4,
+  "textures": 0,
+  "closed_meshes": "4/4",
+  "failed_checks": [],
+  "pass_tolerant": true,
+  "score_tolerant": 1.0
+ }
+}

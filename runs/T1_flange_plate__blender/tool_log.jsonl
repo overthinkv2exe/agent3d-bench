@@ -1,0 +1,2 @@
+{"t": 14.6, "cmd": "build", "n": 1, "ok": true, "rc": 0, "engine_wall_ms": 1981.9, "report": "OK objects=1\n- flange: F=1564 open_or_nonmanifold_edges=0 pieces=1 vol=2.5720 bbox=[-2.000,-1.000,-0.200]..[2.000,1.000,0.200]", "script_ms": 18.1, "report_ms": 5.7, "export_ms": 796.1}
+{"t": 17.78, "cmd": "preview", "n": 1, "ok": true, "wall_ms": 2968.8, "err": null}

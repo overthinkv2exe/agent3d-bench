@@ -1,0 +1,103 @@
+{
+ "task": "T3_jug",
+ "pass": true,
+ "score": 1.0,
+ "required_passed": "12/12",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 24624,
+ "mesh_nodes": 1,
+ "textures": 0,
+ "closed_meshes": "1/1",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "1 mesh nodes"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "1 found"
+  },
+  {
+   "id": "jug_single_watertight",
+   "ok": true,
+   "required": true,
+   "detail": "watertight=True winding=True pieces=1 volume=1.5972"
+  },
+  {
+   "id": "jug_genus",
+   "ok": true,
+   "required": true,
+   "detail": "genus 1, expected 1"
+  },
+  {
+   "id": "materials_ge_1",
+   "ok": true,
+   "required": true,
+   "detail": "1 distinct base colours"
+  },
+  {
+   "id": "height",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.03"
+  },
+  {
+   "id": "spout_reach",
+   "ok": true,
+   "required": false,
+   "detail": "max error 0.0999, tolerance 0.12"
+  },
+  {
+   "id": "handle_reach",
+   "ok": true,
+   "required": false,
+   "detail": "max error 0.0066, tolerance 0.15"
+  },
+  {
+   "id": "radius_z0.03",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0173, tolerance 0.12"
+  },
+  {
+   "id": "radius_z1.1",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0006, tolerance 0.1"
+  },
+  {
+   "id": "radius_z2.3",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0012, tolerance 0.08"
+  },
+  {
+   "id": "open_and_hollow",
+   "ok": true,
+   "required": true,
+   "detail": "axis hits z=[0.   0.14]"
+  },
+  {
+   "id": "floor_thickness",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  },
+  {
+   "id": "wall_thickness",
+   "ok": true,
+   "required": true,
+   "detail": "[0.9   0.999]"
+  },
+  {
+   "id": "smooth_ge_40_segments",
+   "ok": true,
+   "required": true,
+   "detail": "384 section vertices over inner and outer wall"
+  }
+ ]
+}

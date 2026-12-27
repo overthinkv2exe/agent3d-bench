@@ -1,0 +1,73 @@
+{
+ "task": "T1_flange_plate",
+ "pass": false,
+ "score": 0.8,
+ "required_passed": "7/9",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 2080,
+ "mesh_nodes": 1,
+ "textures": 0,
+ "closed_meshes": "1/1",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "1 mesh nodes"
+  },
+  {
+   "id": "flange_single_watertight",
+   "ok": false,
+   "required": true,
+   "detail": "watertight=True winding=False pieces=1 volume=2.5720"
+  },
+  {
+   "id": "flange_bbox",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.002"
+  },
+  {
+   "id": "flange_genus",
+   "ok": true,
+   "required": true,
+   "detail": "genus 5, expected 5"
+  },
+  {
+   "id": "flange_volume",
+   "ok": true,
+   "required": true,
+   "detail": "2.5720 vs 2.5719"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "1 found"
+  },
+  {
+   "id": "materials_ge_1",
+   "ok": true,
+   "required": true,
+   "detail": "1 distinct base colours"
+  },
+  {
+   "id": "iou_ge_0.985",
+   "ok": false,
+   "required": true,
+   "detail": "IoU None"
+  },
+  {
+   "id": "hole_radii_and_positions",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "no_extra_parts",
+   "ok": true,
+   "required": false,
+   "detail": "1 mesh node(s)"
+  }
+ ]
+}

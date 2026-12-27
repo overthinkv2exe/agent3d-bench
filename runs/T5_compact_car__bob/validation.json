@@ -1,0 +1,139 @@
+{
+ "task": "T5_compact_car",
+ "pass": true,
+ "score": 1.0,
+ "required_passed": "13/13",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 114014,
+ "mesh_nodes": 56,
+ "textures": 0,
+ "closed_meshes": "56/56",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "56 mesh nodes"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "27 found"
+  },
+  {
+   "id": "all_meshes_closed",
+   "ok": true,
+   "required": false,
+   "detail": "56/56 closed; open: []"
+  },
+  {
+   "id": "materials_ge_5",
+   "ok": true,
+   "required": true,
+   "detail": "11 distinct base colours"
+  },
+  {
+   "id": "nothing_floats",
+   "ok": true,
+   "required": true,
+   "detail": "1 disconnected group(s) from 67 pieces at gap tolerance 0.015"
+  },
+  {
+   "id": "grounded",
+   "ok": true,
+   "required": true,
+   "detail": "0.0"
+  },
+  {
+   "id": "length_and_height",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.12"
+  },
+  {
+   "id": "body_width",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0029, tolerance 0.12"
+  },
+  {
+   "id": "ground_clearance",
+   "ok": true,
+   "required": true,
+   "detail": "0.17000000178813934"
+  },
+  {
+   "id": "wheel_fl",
+   "ok": true,
+   "required": true,
+   "detail": "[[-0.84, -1.56, 0.0], [-0.548, -0.94, 0.62]]"
+  },
+  {
+   "id": "wheel_fl_tyre_and_rim",
+   "ok": true,
+   "required": false,
+   "detail": "3 materials"
+  },
+  {
+   "id": "wheel_fr",
+   "ok": true,
+   "required": true,
+   "detail": "[[0.548, -1.56, 0.0], [0.84, -0.94, 0.62]]"
+  },
+  {
+   "id": "wheel_fr_tyre_and_rim",
+   "ok": true,
+   "required": false,
+   "detail": "3 materials"
+  },
+  {
+   "id": "wheel_rl",
+   "ok": true,
+   "required": true,
+   "detail": "[[-0.84, 0.94, 0.0], [-0.548, 1.56, 0.62]]"
+  },
+  {
+   "id": "wheel_rl_tyre_and_rim",
+   "ok": true,
+   "required": false,
+   "detail": "3 materials"
+  },
+  {
+   "id": "wheel_rr",
+   "ok": true,
+   "required": true,
+   "detail": "[[0.548, 0.94, 0.0], [0.84, 1.56, 0.62]]"
+  },
+  {
+   "id": "wheel_rr_tyre_and_rim",
+   "ok": true,
+   "required": false,
+   "detail": "3 materials"
+  },
+  {
+   "id": "front_faces_minus_y",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "symmetric_door_f",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  },
+  {
+   "id": "symmetric_door_r",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  },
+  {
+   "id": "symmetric_mirror_",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  }
+ ]
+}

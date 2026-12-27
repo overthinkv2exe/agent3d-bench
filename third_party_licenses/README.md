@@ -1,0 +1,2 @@
+# Third-party notices
+The verbatim engine reference text embedded in the measured Sculta and Bob prompts under runs/ is derived from the exact releases identified in REFERENCES.md. Their original licenses apply to that material; see the included GPL-3.0 and MIT texts. Third-party binaries are not included. The benchmark owner's separate license for original material is pending. Do not publish until the licensing terms have been reviewed and selected.

@@ -1,0 +1,103 @@
+{
+ "task": "T4_retro_radio",
+ "pass": true,
+ "score": 1.0,
+ "required_passed": "12/12",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 25856,
+ "mesh_nodes": 101,
+ "textures": 0,
+ "closed_meshes": "101/101",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "101 mesh nodes"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "12 found"
+  },
+  {
+   "id": "all_meshes_closed",
+   "ok": true,
+   "required": false,
+   "detail": "101/101 closed; open: []"
+  },
+  {
+   "id": "materials_ge_5",
+   "ok": true,
+   "required": true,
+   "detail": "11 distinct base colours"
+  },
+  {
+   "id": "nothing_floats",
+   "ok": true,
+   "required": true,
+   "detail": "1 disconnected group(s) from 102 pieces at gap tolerance 0.01"
+  },
+  {
+   "id": "grounded",
+   "ok": true,
+   "required": true,
+   "detail": "0.0"
+  },
+  {
+   "id": "body_size",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.06"
+  },
+  {
+   "id": "grille_detail",
+   "ok": true,
+   "required": true,
+   "detail": "at least 12 pieces, 12 openings or 300 faces"
+  },
+  {
+   "id": "grille_left_dial_right_front",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "knobs_below_dial",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "knobs_protrude",
+   "ok": true,
+   "required": true,
+   "detail": "-0.642 -0.642"
+  },
+  {
+   "id": "knob_grip_detail",
+   "ok": true,
+   "required": false,
+   "detail": "at least 150 triangles each"
+  },
+  {
+   "id": "handle_span_and_gap",
+   "ok": true,
+   "required": true,
+   "detail": "[[-1.18, -0.14, 1.88], [1.19, 0.14, 2.46]]"
+  },
+  {
+   "id": "antenna_height",
+   "ok": true,
+   "required": true,
+   "detail": "3.6255300045013428"
+  },
+  {
+   "id": "antenna_segments",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  }
+ ]
+}

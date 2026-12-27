@@ -1,0 +1,6 @@
+{"t": 100.48, "cmd": "build", "n": 1, "ok": true, "rc": 0, "engine_wall_ms": 6911.2, "report": "OK objects=1\n- jug: F=46532 open_or_nonmanifold_edges=0 pieces=1 vol=1.6058 bbox=[-1.000,-1.000,0.000]..[1.300,1.000,3.000]", "script_ms": 4228.8, "report_ms": 243.4, "export_ms": 1035.6}
+{"t": 103.35, "cmd": "preview", "n": 1, "ok": true, "wall_ms": 2623.7, "err": null}
+{"t": 133.07, "cmd": "build", "n": 2, "ok": true, "rc": 0, "engine_wall_ms": 5331.2, "report": "OK objects=1\n- jug: F=11500 open_or_nonmanifold_edges=486 pieces=2 vol=0.1220 bbox=[0.201,-0.450,1.057]..[1.300,0.450,2.732]", "script_ms": 3488.2, "report_ms": 49.2, "export_ms": 705.9}
+{"t": 135.57, "cmd": "preview", "n": 2, "ok": true, "wall_ms": 2313.7, "err": null}
+{"t": 145.8, "cmd": "build", "n": 3, "ok": true, "rc": 0, "engine_wall_ms": 4959.7, "report": "OK objects=1\n- jug: F=46522 open_or_nonmanifold_edges=0 pieces=1 vol=1.6529 bbox=[-1.000,-1.000,0.000]..[1.300,1.000,3.000]", "script_ms": 3059.8, "report_ms": 182.2, "export_ms": 685.3}
+{"t": 148.56, "cmd": "preview", "n": 3, "ok": true, "wall_ms": 2555.0, "err": null}

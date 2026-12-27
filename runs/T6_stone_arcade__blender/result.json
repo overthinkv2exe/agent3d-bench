@@ -1,0 +1,80 @@
+{
+ "run_id": "T6_stone_arcade__blender",
+ "task": "T6_stone_arcade",
+ "engine": "blender",
+ "engine_version": "4.5.10 LTS (6dc0b208d1b5)",
+ "model_requested": "claude-opus-5-6",
+ "effort": "high",
+ "cli_version": "2.1.358",
+ "start": "2026-12-26T01:04:27+01:00",
+ "end": "2026-12-26T01:07:13+01:00",
+ "agent_wall_s": 165.8,
+ "timed_out": false,
+ "exit_code": 0,
+ "has_glb": true,
+ "builds": 2,
+ "builds_failed": 0,
+ "previews": 2,
+ "docs_calls": 0,
+ "engine_wall_ms_total": 6998.9,
+ "engine_wall_ms_last_ok": 3417.1,
+ "preview_wall_ms_total": 6737.1,
+ "manual_intervention_s": 0,
+ "status": "completed",
+ "api_responses": 6,
+ "models_seen": [
+  "claude-opus-5-6"
+ ],
+ "tokens": {
+  "output": 18033,
+  "thinking_of_output": 9257,
+  "input_uncached": 12,
+  "cache_write_5m": 0,
+  "cache_write_1h": 30985,
+  "cache_write_unsplit": 0,
+  "cache_read": 129031
+ },
+ "est_api_list_usd": 0.63439,
+ "crosscheck": {
+  "modelUsage_output": 18033,
+  "matches": true,
+  "cli_reported_usd": 0.6343942,
+  "modelUsage_models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "tool_calls": {
+  "Write": 1,
+  "Bash": 4,
+  "Read": 2,
+  "Edit": 3
+ },
+ "tool_errors": 1,
+ "permission_denials": 1,
+ "api_retries": 0,
+ "num_turns": 11,
+ "api_duration_ms": 150217,
+ "unparsed_lines": 0,
+ "load": {
+  "cpu_pct_before": 74.9,
+  "cpu_pct_mean": 36.0,
+  "cpu_pct_max": 87.6,
+  "ram_used_gb_mean": 30.8
+ },
+ "prompt_sha256": "308ed1837818f0a8e608896ddca9fc5bf6bfe0a137998856e35ebdc86de1d979",
+ "harness_config_sha256": "0a082edfd117e732aa1e33828b055544a5c0d174122c572740eea01325ae93d5",
+ "validation": {
+  "task": "T6_stone_arcade",
+  "pass": true,
+  "score": 1.0,
+  "required_passed": "19/19",
+  "reoriented_zero_area_triangles": 0,
+  "triangles": 75820,
+  "mesh_nodes": 48,
+  "textures": 0,
+  "closed_meshes": "48/48",
+  "failed_checks": [],
+  "pass_tolerant": true,
+  "score_tolerant": 1.0
+ }
+}

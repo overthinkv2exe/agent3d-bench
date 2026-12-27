@@ -1,0 +1,73 @@
+# Water jug: one skin (outside, rolled rim, inside) plus a pulled handle
+_n = 144
+_wall = 0.1
+_floor = 0.16
+_h = _wall/2
+
+# outer radius as a C2 cubic B-spline in z, knots every 0.3
+_c = [0.445, 0.6, 0.7525, 0.8925, 0.987, 1.012, 0.93, 0.7475, 0.539, 0.486, 0.5345, 0.645, 0.775, 0.9]
+def _b(t) = (4 - 6*t*t + 3*t*t*t)/6 if t < 1 else ((2-t)*(2-t)*(2-t)/6 if t < 2 else 0)
+def _R(z) = sum([_c[k]*_b(abs(z/0.3 - (k-1))) for k in range(14)])
+def _dR(z) = (_R(z+0.001) - _R(z-0.001))/0.002
+
+# spout: a pulled lip at angle pi with slightly pinched sides
+def _s(z) = clamp((z-2.1)/0.85, 0, 2)**2.2
+def _g(a) = 0.235*exp(-((a-pi)/0.42)**2) - 0.025*exp(-((abs(a-pi)-0.95)/0.32)**2)
+def _dg(a) = (_g(a+0.001) - _g(a-0.001))/0.002
+def _ds(z) = (_s(z+0.001) - _s(z-0.001))/0.002
+
+# point at rolled angle p (0 outside, 180 inside) round the wall's middle; q, qa, qz: radius and its slopes
+def _pt(q, z, cn, sn, nx, ny, nz, tx, ty, tz, u, v) = (q*cn + nx*(u-_h) + tx*v, q*sn + ny*(u-_h) + ty*v, z + nz*(u-_h) + tz*v)
+def _pn(q, z, cn, sn, e, qz, l, m, u, v) = _pt(q, z, cn, sn, (cn+e*sn)/l, (sn-e*cn)/l, -qz/l, qz*cn/m, qz*sn/m, 1/m, u, v)
+def _pq(q, z, a, e, qz, u, v) = _pn(q, z, cos(a), sin(a), e, qz, sqrt(1+e*e+qz*qz), sqrt(1+qz*qz), u, v)
+def _ring(z, r, dr, s, ds, u, v) = [_pq(r+s*_g(a), z, a, s*_dg(a)/(r+s*_g(a)), dr+ds*_g(a), u, v) for a in _as]
+def _row(z, p) = _ring(z, _R(z), _dR(z), _s(z), _ds(z), _h*cos(radians(p)), _h*sin(radians(p)))
+def _circ(r, z) = [(r*cos(a), r*sin(a), z) for a in _as]
+_as = [2*pi*i/_n for i in range(_n)]
+
+_top = 2.931
+_zo = linspace(0.03, _top, 80)
+_zi = linspace(_top, 0.25, 74)
+
+# foot edge, rounded and tangent to the wall
+_foot = [_circ(_R(0.019) - 0.035*cos(radians(27)) + 0.035*cos(radians(d)), 0.035 + 0.035*sin(radians(d))) for d in linspace(-90, -30, 6)]
+# inside corner from wall to floor
+_l = sqrt(1 + _dR(0.25)**2)
+_r1 = _R(0.25) - _wall/_l
+_z1 = 0.25 + _wall*_dR(0.25)/_l
+_r2 = _r1 - (_z1-_floor)*_dR(0.25)
+_cor = bezier([(_r1, _z1), (_r2, _floor), (_r2-0.2, _floor)], segs=10)
+
+_body = loft([[(0,0,0)], _circ(0.3, 0)] + _foot + [_row(z, 0) for z in _zo]
+  + [_row(_top, p) for p in linspace(15, 165, 11)] + [_row(z, 180) for z in _zi]
+  + [_circ(_cor[i][0], _cor[i][1]) for i in range(1, 11)] + [_circ(0.18, _floor), [(0,0,_floor)]])
+
+# handle: oval section, its roots flared and wrapped to the wall
+_m = 40
+_ha = 0.12
+_hb = 0.072
+_f = 0.14
+_ts = [2*pi*i/_m for i in range(_m)]
+_za = 1.44
+_zb = 2.5
+_la = sqrt(1 + _dR(_za)**2)
+_lb = sqrt(1 + _dR(_zb)**2)
+_na = (1/_la, -_dR(_za)/_la)
+_nb = (1/_lb, -_dR(_zb)/_lb)
+def _wx(y, z) = sqrt(_R(z)**2 - y*y)
+# u along y, v along the wall (tx,tz), d out from the wall, w how much it wraps
+def _rp(z0, nx, nz, tx, tz, d, w, u, v) = (_R(z0) + nx*d + tx*v + w*(_wx(u, z0+tz*v) - _R(z0) - tx*v), u, z0 + nz*d + tz*v)
+def _grow(w) = _f*(1 - sqrt(1 - w*w))
+def _root(z0, nx, nz, tx, tz, d, w) = [_rp(z0, nx, nz, tx, tz, d, w*w*(3-2*w), (_ha+_grow(0.94*w))*cos(t), (_hb+_grow(0.94*w))*sin(t)) for t in _ts]
+_ds1 = [-0.045, -0.02] + [_f*(1-cos(radians(x))) for x in linspace(0, 90, 13)]
+_low = [_root(_za, _na[0], _na[1], -_na[1], _na[0], d, clamp(1-d/_f, 0, 1)) for d in _ds1]
+_up = [_root(_zb, _nb[0], _nb[1], _nb[1], -_nb[0], d, clamp(1-d/_f, 0, 1)) for d in [_ds1[14-i] for i in range(15)]]
+_A = (_R(_za) + _f*_na[0], _za + _f*_na[1])
+_B = (_R(_zb) + _f*_nb[0], _zb + _f*_nb[1])
+_path = bezier([_A, (_A[0]+0.17*_na[0], _A[1]+0.17*_na[1]), (1.34, 1.95), (1.27, 2.78), (_B[0]+0.27*_nb[0], _B[1]+0.27*_nb[1]), _B], segs=56)
+def _fr(x, z, tx, tz, l) = [(x - tz/l*_hb*sin(t), _ha*cos(t), z + tx/l*_hb*sin(t)) for t in _ts]
+def _fd(p, dx, dz) = _fr(p[0], p[1], dx, dz, sqrt(dx*dx+dz*dz))
+_mid = [_fd(_path[i], _path[i+1][0]-_path[i-1][0], _path[i+1][1]-_path[i-1][1]) for i in range(1, 56)]
+_handle = loft(_low + _mid + _up)
+
+jug = _body | add(_handle) | smooth(angle=50) | mat("ceramic", color=(0.30,0.52,0.54), roughness=0.18)

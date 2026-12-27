@@ -1,0 +1,4 @@
+harness/local_paths.json
+__pycache__/
+*.pyc
+.venv/

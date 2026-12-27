@@ -1,0 +1,2 @@
+{"t": 4.26, "cmd": "build", "n": 1, "ok": true, "rc": 0, "engine_wall_ms": 55.9, "report": "OK [9.90ms] parts=1\n- flange: F=1502 WT=ok g=5 vol=2.572 bbox=[-2,-1,-0.2]..[2,1,0.2]\nwrote _new.glb\n"}
+{"t": 7.89, "cmd": "preview", "n": 1, "ok": true, "wall_ms": 3343.1, "err": null}

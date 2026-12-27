@@ -1,0 +1,31 @@
+{
+  "model_preferred": "claude-opus-5-6",
+  "model_fallback": "claude-sonnet-5-6",
+  "effort": "high",
+  "max_minutes": 10,
+  "max_builds": 8,
+  "max_previews": 4,
+  "build_timeout_s": 90,
+  "max_turns": 60,
+  "last_run_must_end_by_local": "03:45",
+  "tasks": ["T1_flange_plate", "T2_clevis_joint", "T3_jug", "T4_retro_radio", "T5_compact_car", "T6_stone_arcade", "T7_fox_sculpture"],
+  "order": {
+    "T1_flange_plate": ["blender", "sculta", "bob"],
+    "T2_clevis_joint": ["sculta", "bob", "blender"],
+    "T3_jug": ["bob", "blender", "sculta"],
+    "T4_retro_radio": ["blender", "bob", "sculta"],
+    "T5_compact_car": ["sculta", "blender", "bob"],
+    "T6_stone_arcade": ["bob", "sculta", "blender"],
+    "T7_fox_sculpture": ["blender", "sculta", "bob"]
+  },
+  "engines": {
+    "blender": {"name": "Blender (bpy)", "model_file": "model.py", "version": "4.5.10 LTS (6dc0b208d1b5)"},
+    "sculta": {"name": "Sculta", "model_file": "model.sculta", "version": "0.5.1"},
+    "bob": {"name": "Bob", "model_file": "model.pipe", "version": "1.3"}
+  },
+  "price_usd_per_mtok": {
+    "claude-opus-5-6": {"input": 4.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.20, "output": 20.0},
+    "claude-sonnet-5-6": {"input": 2.0, "cache_write_5m": 2.5, "cache_write_1h": 4.0, "cache_read": 0.10, "output": 10.0}
+  },
+  "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-26)"
+}

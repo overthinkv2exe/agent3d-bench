@@ -1,0 +1,55 @@
+# Seated low-poly fox on a moulded pedestal. Front = -Y, Z up.
+_n = 10
+def _ring(cy, rx, ry) = [(rx*sin((i+0.5)*2*pi/_n), cy - ry*cos((i+0.5)*2*pi/_n)) for i in range(_n)]
+def _torso(g=0) = loft([(0.27, _ring(0.14, 0.40+g, 0.40+g)), (0.46, _ring(0.15, 0.46+g, 0.46+g)), (0.76, _ring(0.10, 0.42+g, 0.42+g)), (1.06, _ring(0.02, 0.34+g, 0.35+g)), (1.32, _ring(-0.05, 0.275+g, 0.30+g)), (1.52, _ring(-0.09, 0.205+g, 0.23+g)), (1.74, _ring(-0.11, 0.17+g, 0.17+g))])
+def _hp(w, t, b) = [(0.18*w, 0-b), (0.62*w, -0.72*b), (w, -0.12*b), (0.80*w, 0.45*t), (0.42*w, 0.90*t), (0, t), (-0.42*w, 0.90*t), (-0.80*w, 0.45*t), (0-w, -0.12*b), (-0.62*w, -0.72*b), (-0.18*w, 0-b)]
+def _skull(g=0) = loft([(-0.16, _hp(0.13+g, 0.12+g, 0.10+g)), (-0.05, _hp(0.26+g, 0.21+g, 0.18+g)), (0.10, _hp(0.345+g, 0.25+g, 0.22+g)), (0.20, _hp(0.33+g, 0.225+g, 0.21+g)), (0.35, _hp(0.19+g, 0.12+g, 0.165+g)), (0.43+g, _hp(0.11+g, 0.05+g, 0.14+g))]) | rot(90,0,0) | move(0,0,1.76)
+def _muzzle(g=0) = loft([(0.27, _hp(0.16+g, 0.11+g, 0.10+g)), (0.42, _hp(0.128+g, 0.085+g, 0.085+g)), (0.58, _hp(0.088+g, 0.055+g, 0.065+g)), (0.70+g, _hp(0.056+g, 0.035+g, 0.045+g))]) | rot(90,0,0) | move(0,0,1.69)
+
+# ---- pedestal
+pedestal = revolve([(0,0),(0.88,0),(0.88,0.07),(0.85,0.10),(0.81,0.125),(0.81,0.19),(0.84,0.215),(0.84,0.265),(0.81,0.30),(0,0.30)], segs=28) | flat() | mat("walnut", color=(0.10,0.055,0.04), roughness=0.55)
+pedestal_band = pipe(0.835, 0.78, 0.035, segs=28, z0=0.14) | flat() | mat("brass", color=(0.80,0.56,0.22), metallic=0.8, roughness=0.35)
+
+# ---- body
+def _haunch(s) = icosphere(1, subdiv=1) | scale(0.19, 0.35, 0.31) | rot(-18,0,0) | move(s*0.335, 0.05, 0.56)
+body = _torso() | add(_haunch(-1)) | add(_haunch(1)) | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+chest = _torso(0.028) | intersect(extrude2d([(0,0.66),(0.06,0.84),(0.10,0.80),(0.135,1.02),(0.19,0.99),(0.20,1.18),(0.255,1.18),(0.23,1.40),(0.19,1.62),(-0.19,1.62),(-0.23,1.40),(-0.255,1.18),(-0.20,1.18),(-0.19,0.99),(-0.135,1.02),(-0.10,0.80),(-0.06,0.84)], -0.9, -0.08, plane="xz")) | flat() | mat("cream", color=(0.93,0.86,0.74), roughness=0.8)
+
+# ---- front legs
+def _oct(cx, cy, rx, ry) = [(cx+rx*sin((i+0.5)*pi/4), cy-ry*cos((i+0.5)*pi/4)) for i in range(8)]
+def _leg(s, g=0) = loft([(0.29, _oct(s*0.155, -0.43, 0.115+g, 0.165+g)), (0.36, _oct(s*0.155, -0.43, 0.115+g, 0.16+g)), (0.43, _oct(s*0.155, -0.385, 0.092+g, 0.105+g)), (0.70, _oct(s*0.16, -0.355, 0.082+g, 0.088+g)), (0.98, _oct(s*0.175, -0.30, 0.10+g, 0.11+g)), (1.20, _oct(s*0.18, -0.19, 0.075+g, 0.09+g))])
+def _sock(s) = _leg(s, 0.012) | intersect(extrude2d([(s*0.155-0.2,0.2),(s*0.155+0.2,0.2),(s*0.155+0.2,0.66),(s*0.155+0.07,0.60),(s*0.155,0.70),(s*0.155-0.07,0.60),(s*0.155-0.2,0.66)], -0.9, 0, plane="xz"))
+leg_fl = _leg(-1) | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+leg_fr = _leg(1) | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+leg_fl_sock = _sock(-1) | flat() | mat("charcoal", color=(0.045,0.035,0.035), roughness=0.7)
+leg_fr_sock = _sock(1) | flat() | mat("charcoal", color=(0.045,0.035,0.035), roughness=0.7)
+def _hind(s) = loft([(0.29, _oct(s*0.37, -0.28, 0.105, 0.20)), (0.36, _oct(s*0.37, -0.27, 0.105, 0.19)), (0.43, _oct(s*0.37, -0.22, 0.07, 0.13))])
+paw_hind_l = _hind(-1) | flat() | mat("charcoal", color=(0.045,0.035,0.035), roughness=0.7)
+paw_hind_r = _hind(1) | flat() | mat("charcoal", color=(0.045,0.035,0.035), roughness=0.7)
+
+# ---- head
+head = _skull() | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+def _cheek(s) = _skull(0.012) | intersect(extrude2d([(s*0.02,1.50),(s*0.40,1.50),(s*0.40,1.79),(s*0.27,1.745),(s*0.15,1.755),(s*0.02,1.70)], -0.6, -0.03, plane="xz"))
+head_cheek_l = _cheek(-1) | flat() | mat("cream", color=(0.93,0.86,0.74), roughness=0.8)
+head_cheek_r = _cheek(1) | flat() | mat("cream", color=(0.93,0.86,0.74), roughness=0.8)
+snout = _muzzle() | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+snout_lower = _muzzle(0.009) | intersect(box(0.6,0.9,0.3, at=(0,-0.6,1.545))) | flat() | mat("cream", color=(0.93,0.86,0.74), roughness=0.8)
+nose = loft([(0.66, _hp(0.045,0.035,0.03)), (0.705, _hp(0.058,0.042,0.042)), (0.745, _hp(0.048,0.032,0.034)), (0.77, _hp(0.024,0.014,0.016))]) | rot(90,0,0) | move(0,0,1.708) | flat() | mat("nose_black", color=(0.012,0.012,0.015), roughness=0.25)
+
+def _eye(s) = _skull(0.016) | intersect(extrude2d([(s*0.095,1.775),(s*0.15,1.772),(s*0.205,1.80),(s*0.245,1.85),(s*0.18,1.85),(s*0.125,1.82)], -0.6, -0.15, plane="xz"))
+eye_l = _eye(-1) | flat() | mat("nose_black", color=(0.012,0.012,0.015), roughness=0.25)
+eye_r = _eye(1) | flat() | mat("nose_black", color=(0.012,0.012,0.015), roughness=0.25)
+
+def _earsec(cx, cy, w, d) = [(cx-w, cy-0.35*d), (cx, cy-0.5*d), (cx+w, cy-0.35*d), (cx+0.45*w, cy+0.6*d), (cx-0.45*w, cy+0.6*d)]
+def _ear(s) = loft([(1.86, _earsec(s*0.19,-0.09,0.125,0.17)), (2.06, _earsec(s*0.215,-0.085,0.115,0.14)), (2.25, _earsec(s*0.24,-0.075,0.062,0.08)), (2.40, _earsec(s*0.255,-0.065,0.004,0.006))])
+def _inner(s) = loft([(1.90, _earsec(s*0.195,-0.115,0.075,0.15)), (2.06, _earsec(s*0.215,-0.107,0.072,0.12)), (2.22, _earsec(s*0.236,-0.093,0.036,0.07)), (2.32, _earsec(s*0.246,-0.082,0.004,0.03))])
+ear_l = _ear(-1) | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+ear_r = _ear(1) | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+ear_l_inner = _inner(-1) | flat() | mat("charcoal", color=(0.045,0.035,0.035), roughness=0.7)
+ear_r_inner = _inner(1) | flat() | mat("charcoal", color=(0.045,0.035,0.035), roughness=0.7)
+
+# ---- tail wraps round the right side
+_path = bezier([(0.0,0.42,0.42),(0.42,0.86,0.46),(0.92,0.36,0.52),(0.72,-0.30,0.50),(0.36,-0.62,0.42)], segs=9)
+def _brush(g=0) = sweep(ellipse2d(0.175+g, 0.20+g, segs=8), _path, scales=[0.40,0.75,1.0,1.05,0.85,0.12], up=(0,0,1))
+tail = _brush() | flat() | mat("fox_orange", color=(0.80,0.27,0.06), roughness=0.75)
+tail_tip = _brush(0.014) | bisect(normal=(-0.35,-0.94,0), offset=0.0) | flat() | mat("cream", color=(0.93,0.86,0.74), roughness=0.8)

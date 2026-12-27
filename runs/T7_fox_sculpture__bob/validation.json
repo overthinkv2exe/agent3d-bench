@@ -1,0 +1,91 @@
+{
+ "task": "T7_fox_sculpture",
+ "pass": true,
+ "score": 1.0,
+ "required_passed": "11/11",
+ "reoriented_zero_area_triangles": 0,
+ "triangles": 3564,
+ "mesh_nodes": 25,
+ "textures": 0,
+ "closed_meshes": "25/25",
+ "checks": [
+  {
+   "id": "glb_loads",
+   "ok": true,
+   "required": true,
+   "detail": "25 mesh nodes"
+  },
+  {
+   "id": "named_parts",
+   "ok": true,
+   "required": true,
+   "detail": "14 found"
+  },
+  {
+   "id": "all_meshes_closed",
+   "ok": true,
+   "required": false,
+   "detail": "25/25 closed; open: []"
+  },
+  {
+   "id": "materials_ge_4",
+   "ok": true,
+   "required": true,
+   "detail": "7 distinct base colours"
+  },
+  {
+   "id": "nothing_floats",
+   "ok": true,
+   "required": true,
+   "detail": "1 disconnected group(s) from 25 pieces at gap tolerance 0.01"
+  },
+  {
+   "id": "height",
+   "ok": true,
+   "required": true,
+   "detail": "max error 0.0000, tolerance 0.06"
+  },
+  {
+   "id": "triangle_budget",
+   "ok": true,
+   "required": true,
+   "detail": "3564"
+  },
+  {
+   "id": "pedestal",
+   "ok": true,
+   "required": true,
+   "detail": "[[-0.88, -0.88, 0.0], [0.88, 0.88, 0.3]]"
+  },
+  {
+   "id": "front_faces_minus_y",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "head_above_body",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "ears_mirrored",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "eyes_mirrored",
+   "ok": true,
+   "required": true,
+   "detail": ""
+  },
+  {
+   "id": "paws_on_pedestal",
+   "ok": true,
+   "required": false,
+   "detail": ""
+  }
+ ]
+}
