@@ -2,7 +2,7 @@
 
 **Do specialised 3D modelling tools actually save Claude Code tokens?**
 
-An independent, AI-assisted pilot comparing Blender (Python), Sculta and Bob on seven identical modelling tasks. Every task has one measured run per engine: **21 runs, 21 GLB outputs, 121 per-response usage records.** No new model requests are needed to audit the results.
+An independent, AI-assisted pilot comparing Blender (Python), Sculta and Bob on seven identical modelling tasks. Every task has one measured run per engine: **21 runs, 21 GLB outputs, 121 per-response usage records.** No new model requests are needed to audit the results. The release reran all 21 locked and tolerant geometry validations and matched every archived verdict and score.
 
 [Results](#results-at-a-glance) · [See the models](#what-the-models-look-like) · [Audit the data](#verify-the-evidence) · [Reproduce](#reproduce-the-experiment) · [Limitations](#limitations)
 
